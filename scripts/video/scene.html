@@ -2,7 +2,16 @@
 <!-- The Baarat & Rukhsati video invitation, as one 1080×1920 stage.
      Nothing here plays by itself: render(t) sets every element as a pure function of the time t
      in seconds, and scripts/make-video.mjs steps t frame by frame and screenshots each one. So the
-     video is identical on every run, and a frame can be checked on its own with ?t=12.5. -->
+     video is identical on every run, and a frame can be checked on its own with ?t=12.5.
+     ?side=bridal gives the bride's family's version (see SIDES below).
+
+     This is not the card filmed: the card is a portrait page meant to be read all at once, and on a
+     phone screen its lines are too small to read in the seconds a video gives them. So the letter
+     comes out of the envelope and opens into a full-screen page, and the card's text is set on it
+     line by line at a size made for the screen — the hosts, the title, the couple, then the date
+     under a leaf of gold that is scratched away. The scene changes fall on the music (Alfaaz from
+     0:30): the swell at 6.2s, the breath at 17.6s and the downbeat after it at 18.15s, then a phrase
+     every 3s. -->
 <html lang="sd">
 <head>
 <meta charset="utf-8">
@@ -27,13 +36,15 @@
 html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--chalk);
   font-family:'Cormorant Garamond',serif;-webkit-font-smoothing:antialiased}
-.abs{position:absolute}
-.col{position:absolute;left:0;right:0;text-align:center}
+.col{position:absolute;left:60px;right:60px;text-align:center;white-space:nowrap}
+.wrap{white-space:normal}
 .gf{background:linear-gradient(180deg,#fff3d4,#f0cd88 40%,#c9a35e 74%,#a8834a);
   -webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .25em}
 .it{font-family:'Italianno',cursive;line-height:1}
 .sc{font-family:'Cormorant SC',serif;font-weight:600;text-transform:uppercase}
+.em{font-style:italic;color:var(--gold-p)}
 .sd{font-family:'Lateef','Noto Naskh Arabic',serif;font-language-override:'SND';direction:rtl;unicode-bidi:isolate}
+.kick{font-family:'Cormorant SC',serif;font-weight:700;text-transform:uppercase;color:var(--gold-l)}
 
 /* ═ sky (the site's Sky.jsx, with --p written per frame instead of per scroll) ═ */
 .sky{position:absolute;inset:0;--p:0}
@@ -41,7 +52,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
 .sky-dusk{background:linear-gradient(180deg,#3d0b1b 0%,#6e1830 34%,#9c2f35 62%,#c9573a 82%,#e8924a 100%)}
 .sky-night{opacity:calc(var(--p)*1.15);
   background:linear-gradient(180deg,#070a22 0%,#121640 40%,#28204e 70%,#4a2550 88%,#6a2f4a 100%)}
-.sky-stars{position:absolute;left:0;right:0;top:0;height:62%}
+.sky-stars{position:absolute;left:-20px;right:-20px;top:0;height:62%}
 .sky-stars i{position:absolute;border-radius:50%;background:#fff6e0;
   opacity:clamp(0,calc((var(--p) - var(--at))*7),var(--o))}
 .sky-moon{position:absolute;right:11%;width:92px;height:92px}
@@ -52,7 +63,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
   -webkit-mask:radial-gradient(circle at 72% 36%,transparent 46%,#000 47.5%)}
 .sky-haze{top:auto!important;height:760px;bottom:0;
   background:linear-gradient(180deg,transparent,rgba(255,170,90,calc(.28 - var(--p)*.24)) 70%,rgba(255,190,110,calc(.4 - var(--p)*.32)))}
-.sky-city{position:absolute;left:-60px;bottom:0;width:1200px;height:400px}
+/* two layers of city, so they can move at different speeds: the far roofs drift, the near ones pass */
+.sky-city{position:absolute;left:-90px;bottom:0;width:1260px;height:400px}
 .sky-back path{fill:#2a0a1c;opacity:.75}
 .sky-front{fill:#12040b}
 .sky-wins rect{fill:#ffc56a;opacity:clamp(0,calc((var(--p) - var(--at))*14),.92)}
@@ -63,13 +75,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
 .vig{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(125% 85% at 50% 42%,transparent 58%,rgba(18,3,9,.62) 100%)}
 .black{position:absolute;inset:0;background:#0b0206;pointer-events:none}
+/* a soft dark ground behind text that sits on the open sky */
+.scrim{position:absolute;left:-80px;right:-80px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(10,3,14,.5),rgba(10,3,14,.28) 60%,transparent)}
 
 .ajrak{position:absolute;inset:0;pointer-events:none;background-size:168px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f7e3b5' stroke-width='.7' opacity='.75'%3E%3Cpath d='M0 0h72M0 72h72M0 0v72M72 0v72'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f7e3b5' stroke-width='.85'%3E%3Ccircle cx='0' cy='0' r='11'/%3E%3Ccircle cx='0' cy='0' r='5.5'/%3E%3Ccircle cx='72' cy='0' r='11'/%3E%3Ccircle cx='72' cy='0' r='5.5'/%3E%3Ccircle cx='0' cy='72' r='11'/%3E%3Ccircle cx='0' cy='72' r='5.5'/%3E%3Ccircle cx='72' cy='72' r='11'/%3E%3Ccircle cx='72' cy='72' r='5.5'/%3E%3Cpath d='M36 24c5 6 5 11 0 17-5-6-5-11 0-17z'/%3E%3Cpath d='M24 36c6-5 11-5 17 0-6 5-11 5-17 0z'/%3E%3Ccircle cx='36' cy='36' r='3.4'/%3E%3C/g%3E%3Cg fill='%23f7e3b5'%3E%3Ccircle cx='0' cy='0' r='1.8'/%3E%3Ccircle cx='72' cy='0' r='1.8'/%3E%3Ccircle cx='0' cy='72' r='1.8'/%3E%3Ccircle cx='72' cy='72' r='1.8'/%3E%3Ccircle cx='36' cy='36' r='1.5'/%3E%3Ccircle cx='36' cy='0' r='1.1'/%3E%3Ccircle cx='0' cy='36' r='1.1'/%3E%3Ccircle cx='72' cy='36' r='1.1'/%3E%3Ccircle cx='36' cy='72' r='1.1'/%3E%3C/g%3E%3C/svg%3E")}
 
 /* ═ the envelope: every part is a stage-level box the size of the envelope, sharing one
-   transform, so the card can slide between the face and the pocket by z-index alone ═ */
-.ep{position:absolute;left:130px;top:907px;width:820px;height:547px;transform-origin:50% 50%}
+   transform, so the letter can slide between the face and the pocket by z-index alone ═ */
+.ep{position:absolute;left:130px;top:960px;width:820px;height:547px;transform-origin:50% 50%}
 .face{border-radius:3px;overflow:hidden;background:linear-gradient(158deg,#2a0710,#120306 82%);
   border:2px solid var(--gold-line);
   box-shadow:0 80px 160px rgba(0,0,0,.85),0 20px 50px rgba(0,0,0,.6),inset 0 0 140px rgba(0,0,0,.7)}
@@ -93,38 +108,49 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
   filter:drop-shadow(0 14px 28px rgba(20,2,8,.65))}
 .seal svg{width:100%;height:100%;overflow:visible}
 
-/* ═ the card ═ */
-#card{position:absolute;left:110px;width:860px;height:1213px;transform-origin:50% 50%}
-#card .art{position:absolute;inset:0;border-radius:3px;overflow:hidden;
-  background:url(../../src/assets/card-web.webp) no-repeat center/cover;
-  box-shadow:0 50px 110px rgba(12,1,5,.8),0 0 0 2px var(--gold-line)}
-#card .gilt{position:absolute;inset:-22px;border:1.5px solid var(--gold-line);border-radius:6px}
-#card .sheen{position:absolute;inset:0;mix-blend-mode:screen;
-  background:linear-gradient(115deg,transparent 38%,rgba(255,236,190,.0) 42%,rgba(255,236,190,.34) 50%,rgba(255,236,190,0) 58%,transparent 62%);
+/* ═ the letter, which opens into the full-screen page the card's text is set on ═ */
+#page{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 50%}
+#page .ground{position:absolute;inset:0;border-radius:4px;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,#5a1121,#3a0914 60%,#22050c);
+  box-shadow:0 60px 140px rgba(12,1,5,.85),0 0 0 3px var(--gold-line)}
+#page .ground .ajrak{opacity:.05}
+#page .frame{position:absolute;inset:46px;border:2.5px solid var(--gold-line)}
+#page .frame::after{content:'';position:absolute;inset:12px;border:1.2px solid var(--gold-hair)}
+#page .cn{position:absolute;width:280px;height:280px;-webkit-mask:radial-gradient(circle at 0 0,#000 58%,transparent 92%);background:url(../../src/assets/orn-corner.webp) no-repeat 0 0/100%}
+#page .cn.tl{left:30px;top:30px}
+#page .cn.tr{right:30px;top:30px;transform:scaleX(-1)}
+#page .cn.bl{left:30px;bottom:30px;transform:scaleY(-1)}
+#page .cn.br{right:30px;bottom:30px;transform:scale(-1,-1)}
+#page .sheen{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,236,190,0) 42%,rgba(255,236,190,.18) 50%,rgba(255,236,190,0) 58%,transparent 62%);
   background-size:300% 100%}
-/* the leaf of gold over the date line, as on the site — measured in percent of the card */
-#band{position:absolute;left:15%;top:74.5%;width:70%;height:4.9%}
+.ps{position:absolute;inset:0}
+#leaf{position:absolute;left:130px;top:672px;width:820px;height:690px}
 
 /* ═ schedule ═ */
-.thread{position:absolute;left:246px;width:3px;
+.thread{position:absolute;left:290px;width:3px;
   background:linear-gradient(180deg,transparent,var(--gold-line) 6%,var(--gold-line) 94%,transparent)}
-.row{position:absolute;left:0;right:0;height:170px}
-.row .tm{position:absolute;right:calc(1080px - 196px);top:46px;white-space:nowrap;
-  font-family:'Cormorant SC',serif;font-weight:700;font-size:42px;letter-spacing:.06em;direction:ltr}
-.row .ln{position:absolute;left:216px;top:10px;width:64px;height:112px}
-.row.big .ln{left:205px;top:0;width:86px;height:150px}
-.row .pool{position:absolute;left:248px;top:66px;width:230px;height:230px;margin:-115px;border-radius:50%;
+.row{position:absolute;left:0;right:0;height:190px}
+.row .tm{position:absolute;right:calc(1080px - 244px);top:40px;white-space:nowrap;
+  font-family:'Cormorant SC',serif;font-weight:700;font-size:48px;letter-spacing:.04em;direction:ltr}
+.row .ln{position:absolute;left:258px;top:4px;width:68px;height:119px}
+.row.big .ln{left:246px;top:-6px;width:92px;height:161px}
+.row .pool{position:absolute;left:292px;top:64px;width:250px;height:250px;margin:-125px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,196,97,.32),rgba(255,170,80,.08) 45%,transparent 70%)}
-.row .ev{position:absolute;left:320px;right:40px;top:30px}
-.row .en{font-size:48px;font-weight:600;line-height:1.1}
-.row .sdl{font-size:44px;line-height:1.35;color:var(--gold-p);text-align:left}
-.row.big .en{font-family:'Italianno',cursive;font-weight:400;font-size:132px;line-height:.85;margin-left:-.12em}
-.row.big .sdl{font-weight:600;font-size:56px}
+.row .ev{position:absolute;left:360px;right:40px;top:22px}
+.row .en{font-size:58px;font-weight:600;line-height:1.05;white-space:nowrap}
+.row .sdl{font-size:52px;line-height:1.3;color:var(--gold-p);text-align:left}
+.row.big .en{font-family:'Italianno',cursive;font-weight:400;font-size:150px;line-height:.8;margin-left:-.12em}
+.row.big .sdl{font-weight:600;font-size:64px}
 .ln-cap{fill:#c9a35e}.ln-metal{stroke:#c9a35e}
 .ln-rib{fill:none;stroke:#e3c27f;stroke-width:1}
 .ln-glass{fill:#2a0b18;stroke:#a8834a;stroke-width:.6}
 .ln-lit{fill:url(#lanternGlass)}
 .ln-flame{fill:#fff6dc}
+
+#qr{width:300px;height:300px;margin:0 auto;padding:18px;background:#f7e3b5;border-radius:6px;
+  box-shadow:0 0 0 2px var(--gold-line),0 0 0 12px rgba(18,4,11,.55),0 0 0 14px var(--gold-hair)}
+#qr svg{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -134,7 +160,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
     <div class="sky-stars" id="stars"></div>
     <div class="sky-moon" id="moon"><i></i></div>
     <i class="sky-haze"></i>
-    <svg class="sky-city" id="city" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice">
+    <svg class="sky-city" id="city" viewBox="0 0 1260 240" preserveAspectRatio="xMidYMax slice">
       <defs>
         <radialGradient id="lanternGlass" cx=".5" cy=".55" r=".6">
           <stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#ffc461"/><stop offset="1" stop-color="#c0601c"/>
@@ -143,24 +169,71 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
           <stop offset="0%" stop-color="#f9ecc9"/><stop offset="42%" stop-color="#c9a35e"/><stop offset="100%" stop-color="#77571f"/>
         </radialGradient>
       </defs>
+      <g id="cityBack"></g><g id="cityFront"></g>
     </svg>
   </div>
 
-  <!-- ── opening: the names over the envelope ── -->
+  <!-- ── opening: the names over the envelope — already standing in the first frame, because the
+       first frame is what a chat shows before the video is played ── -->
   <div id="titles" style="position:relative;z-index:3">
-    <div class="col" id="tBis" style="top:196px;font-family:'Noto Naskh Arabic',serif;font-size:50px;color:var(--gold-p);direction:rtl">بسم الله الرحمٰن الرحيم</div>
-    <div class="col sc" id="tKick" style="top:322px;font-size:34px;letter-spacing:.32em;color:var(--gold-l);padding-left:.32em">Baarat &amp; Rukhsati</div>
-    <div class="col it" id="tNames" style="top:368px;font-size:168px"><span class="gf">Tashkeen &amp; Anusha</span></div>
-    <div class="col sd" id="tSd" style="top:548px;font-size:64px;color:var(--gold-p)">تاشقين ۽ انوشا</div>
-    <div class="col" id="tInv" style="top:672px;font-size:36px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-p);opacity:.8;padding-left:.2em">Request the honour of your presence</div>
+    <i class="scrim" style="top:150px;height:700px"></i>
+    <div class="col" id="tBis" style="top:190px;font-family:'Noto Naskh Arabic',serif;font-size:54px;color:var(--gold-p);direction:rtl">بسم الله الرحمٰن الرحيم</div>
+    <div class="col kick" id="tKick" style="top:322px;font-size:40px;letter-spacing:.3em;padding-left:.3em">Baarat &amp; Rukhsati</div>
+    <div class="col it fit" id="tNames" style="top:372px;font-size:176px"><span class="gf" data-k="couple"></span></div>
+    <div class="col sd" id="tSd" style="top:568px;font-size:70px;color:var(--gold-p)" data-k="coupleSd"></div>
+    <div class="col sc" id="tVen" style="top:700px;font-size:38px;letter-spacing:.2em;color:var(--gold-p);padding-left:.2em">Nerunkot Hall · Hyderabad</div>
   </div>
 
   <div class="ep face" id="eFace"><i class="ajrak"></i></div>
   <div class="ep" id="eFlapBack"><div class="flap-in back"><i class="ajrak"></i></div></div>
-  <div id="card">
-    <i class="gilt"></i>
-    <div class="art"><canvas id="band"></canvas><i class="sheen"></i></div>
+
+  <div id="page">
+    <div class="ground"><i class="ajrak"></i></div>
+    <div class="frame"></div>
+    <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+
+    <!-- the hosts -->
+    <div class="ps" id="pHosts">
+      <div class="col" style="top:440px"><img src="../../src/assets/orn-star.webp" style="width:100px"></div>
+      <div class="col" style="top:566px;font-family:'Noto Naskh Arabic',serif;font-size:62px;color:var(--gold-p);direction:rtl">بسم الله الرحمٰن الرحيم</div>
+      <div class="col sc fit" style="top:760px;font-size:70px;letter-spacing:.07em;color:var(--gold-l)" data-k="hosts1"></div>
+      <div class="col sc" style="top:846px;font-size:70px;letter-spacing:.07em;color:var(--gold-l)" data-k="hosts2"></div>
+      <div class="col fit" style="top:952px;font-family:'Cormorant SC',serif;font-weight:700;font-size:118px;letter-spacing:.3em;padding-left:.3em"><span class="gf" data-k="family"></span></div>
+      <div class="col em" style="top:1124px;font-size:66px">invite you to the</div>
+      <div class="col sd fit" style="top:1236px;font-size:58px;color:var(--gold-p);opacity:.92" data-k="hostsSd"></div>
+    </div>
+
+    <!-- the evening's name -->
+    <div class="ps" id="pTitle">
+      <div class="col it fit" style="top:520px;font-size:330px"><span class="gf">Baarat</span></div>
+      <div class="col it fit" style="top:830px;font-size:270px"><span class="gf">&amp; Rukhsati</span></div>
+      <div class="col" style="top:1160px"><img src="../../src/assets/orn-band.webp" style="width:600px;opacity:.9"></div>
+      <div class="col sd" style="top:1250px;font-size:96px;font-weight:600;color:var(--gold-p)">بارات ۽ رخصتي</div>
+    </div>
+
+    <!-- the couple -->
+    <div class="ps" id="pCouple">
+      <div class="col" style="top:480px;font-family:'Cormorant SC',serif;font-weight:700;font-size:140px;letter-spacing:.14em;padding-left:.14em"><span class="gf" data-k="first"></span></div>
+      <div class="col em" style="top:664px;font-size:64px" data-k="firstSub"></div>
+      <div class="col it" style="top:760px;font-size:200px"><span class="gf">&amp;</span></div>
+      <div class="col" style="top:950px;font-family:'Cormorant SC',serif;font-weight:700;font-size:140px;letter-spacing:.14em;padding-left:.14em"><span class="gf" data-k="second"></span></div>
+      <div class="col em fit" style="top:1134px;font-size:60px" data-k="secondSub"></div>
+      <div class="col sd" style="top:1262px;font-size:84px;color:var(--gold-p)" data-k="coupleSd"></div>
+    </div>
+
+    <!-- the date, under gold until it is scratched free -->
+    <div class="ps" id="pDate">
+      <div class="col kick" style="top:520px;font-size:46px;letter-spacing:.34em;padding-left:.34em">Save the date</div>
+      <div class="col sc" style="top:700px;font-size:62px;letter-spacing:.36em;color:var(--gold-p);padding-left:.36em;font-weight:700">Sunday</div>
+      <div class="col" style="top:740px;font-size:380px;font-weight:600;line-height:1.1"><span class="gf">27</span></div>
+      <div class="col sc" style="top:1150px;font-size:86px;letter-spacing:.16em;color:var(--gold-l);padding-left:.16em;font-weight:700">December 2026</div>
+      <div class="col sd" style="top:1236px;font-size:66px;color:var(--gold-p)">آچر، 27 ڊسمبر 2026</div>
+      <canvas id="leaf"></canvas>
+      <div class="col em" id="dSeat" style="top:1400px;font-size:56px">Kindly be seated by 7:00 PM</div>
+    </div>
+    <i class="sheen" id="sheen"></i>
   </div>
+
   <div class="ep" id="ePocket"><div class="pocket-in"><i class="ajrak"></i></div><div class="rule"></div></div>
   <div class="ep" id="eFlap"><div class="flap-in"><i class="ajrak"></i></div></div>
   <div class="ep" id="eSeal" style="pointer-events:none">
@@ -169,39 +242,43 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
         <path fill="url(#wax)" d="M50 11c9-3 15 5 21 7s14-1 17 7-3 14-2 21 8 13 3 20-13 5-19 11-6 13-15 15-12-7-20-8-14 3-19-4 0-13-2-21-8-13-5-20 12-8 17-13 6-14 15-15 6 1 9 0Z"/>
         <path d="M50 21a29 29 0 1 0 .1 0Z" fill="none" stroke="#5a3f16" stroke-width=".7" opacity=".5"/>
         <path d="M50 24l2.6 6.1L59 32.6l-6.4 2.5L50 41l-2.6-5.9L41 32.6l6.4-2.5z" fill="#4a3411" opacity=".42"/>
-        <text x="50" y="62" text-anchor="middle" font-family="Cormorant SC,serif" font-size="21" font-weight="700" letter-spacing="1.5" fill="#46300f" opacity=".9">T&amp;A</text>
+        <text x="50" y="62" text-anchor="middle" font-family="Cormorant SC,serif" font-size="21" font-weight="700" letter-spacing="1.5" fill="#46300f" opacity=".9" data-k="mono"></text>
       </svg>
     </div>
   </div>
 
-  <!-- ── the card's caption ── -->
-  <div id="save">
-    <div class="col sc" style="top:150px;font-size:38px;letter-spacing:.34em;color:var(--gold-l);padding-left:.34em">Save the date</div>
+  <!-- ── the verse, the one the site carries on its own page ── -->
+  <div id="verse">
+    <i class="scrim" id="vScrim" style="top:240px;height:1120px"></i>
+    <div class="col kick" id="v0" style="top:330px;font-size:40px;letter-spacing:.26em;padding-left:.26em">In the words of the Qur'an</div>
+    <div class="col wrap" id="v1" style="top:420px;left:80px;right:80px;font-family:'Noto Naskh Arabic',serif;font-size:66px;line-height:1.85;color:var(--gold-p);direction:rtl" data-k="arabic"></div>
+    <div class="col wrap em" id="v2" style="top:860px;left:90px;right:90px;font-size:54px;line-height:1.28;color:var(--chalk)">“And of His signs is that He created for you mates from among yourselves, that you may find tranquility in them — and He placed between you love and mercy.”</div>
+    <div class="col sc" id="v3" style="top:1250px;font-size:38px;letter-spacing:.2em;color:var(--gold-l);padding-left:.2em">Surah Ar-Rum · 30 : 21</div>
   </div>
 
   <!-- ── the evening, hour by hour ── -->
   <div id="sched">
-    <div class="col sc" id="sKick" style="top:150px;font-size:34px;letter-spacing:.24em;color:var(--gold-l);padding-left:.24em">Sunday, 27 December 2026</div>
-    <div class="col it" id="sTitle" style="top:196px;font-size:170px"><span class="gf">The Evening</span></div>
-    <div class="col sd" id="sSd" style="top:380px;font-size:56px;color:var(--gold-p)">ڏينهن جي ترتيب</div>
-    <div class="thread" id="thread" style="top:560px;height:860px"></div>
+    <div class="col kick" id="sKick" style="top:150px;font-size:40px;letter-spacing:.22em;padding-left:.22em">Sunday, 27 December 2026</div>
+    <div class="col it" id="sTitle" style="top:200px;font-size:190px"><span class="gf">The Evening</span></div>
+    <div class="col sd" id="sSd" style="top:400px;font-size:66px;color:var(--gold-p)">ڏينهن جي ترتيب</div>
+    <div class="thread" id="thread" style="top:560px;height:920px"></div>
     <div id="rows"></div>
   </div>
 
   <!-- ── farewell ── -->
   <div id="close">
-    <div class="col" id="c0" style="top:320px"><img src="../../src/assets/orn-star.webp" style="width:84px"></div>
-    <div class="col it" id="c1" style="top:410px;font-size:150px"><span class="gf">With love and prayers</span></div>
-    <div class="col sd" id="c2" style="top:568px;font-size:72px;color:var(--gold-p)">دعائن سان</div>
-    <div class="col" id="c3" style="top:710px"><img src="../../src/assets/orn-band.webp" style="width:640px;opacity:.95"></div>
-    <div class="col sc" id="c4" style="top:810px;font-size:44px;letter-spacing:.14em;color:var(--gold-p);font-weight:700">Sunday · 27 December 2026</div>
-    <div class="col" id="c5" style="top:880px;font-size:40px;font-style:italic;color:var(--chalk-d)">Kindly be seated by 7:00 PM.</div>
-    <div class="col sc" id="c6" style="top:990px;font-size:58px;letter-spacing:.16em;color:var(--chalk);font-weight:700">Nerunkot Hall</div>
-    <div class="col" id="c7" style="top:1066px;font-size:42px;font-style:italic;color:var(--gold-p)">Qasimabad · Hyderabad</div>
-    <div class="col sd" id="c8" style="top:1128px;font-size:46px;color:var(--gold-p);opacity:.9">نيرون ڪوٽ هال، قاسم آباد، حيدرآباد</div>
-    <div class="col" id="c9" style="top:1300px">
-      <div class="sc" style="font-size:30px;letter-spacing:.3em;color:var(--gold-l);padding-left:.3em">RSVP</div>
-      <div style="margin-top:118px;font-size:38px;color:var(--gold-p);letter-spacing:.02em">tashkeensayyad.github.io/Wedding-Invite</div>
+    <i class="scrim" style="top:120px;height:1460px"></i>
+    <div class="col it" id="c0" style="top:150px;font-size:150px"><span class="gf">With love and prayers</span></div>
+    <div class="col sd" id="c1" style="top:310px;font-size:76px;color:var(--gold-p)">دعائن سان</div>
+    <div class="col" id="c2" style="top:440px"><img src="../../src/assets/orn-band.webp" style="width:640px;opacity:.95"></div>
+    <div class="col sc" id="c3" style="top:500px;font-size:74px;letter-spacing:.14em;color:var(--chalk);font-weight:700;padding-left:.14em">Nerunkot Hall</div>
+    <div class="col em" id="c4" style="top:590px;font-size:52px">Qasimabad · Hyderabad</div>
+    <div class="col sd" id="c5" style="top:654px;font-size:54px;color:var(--gold-p);opacity:.9">نيرون ڪوٽ هال، قاسم آباد، حيدرآباد</div>
+    <div class="col sc" id="c6" style="top:772px;font-size:46px;letter-spacing:.14em;color:var(--gold-l);font-weight:700;padding-left:.14em">Sunday · 27 December 2026 · 7 PM</div>
+    <div class="col" id="c7" style="top:880px">
+      <div class="kick" style="font-size:40px;letter-spacing:.3em;padding-left:.3em;margin-bottom:34px">RSVP</div>
+      <div id="qr"></div>
+      <div class="fit" style="margin-top:38px;font-size:44px;color:var(--gold-p)" data-k="url"></div>
     </div>
   </div>
 
@@ -211,14 +288,41 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
 </div>
 
 <script>
-// ── the skyline and stars: a straight port of src/components/Sky.jsx, same seeds ──
+// ── the two families' versions; every Sindhi string here is copied from src/i18n.js, because the
+//    Lateef cuts are subset to the glyphs the site uses ──
+const SIDES = {
+  groom: {
+    couple: "Tashkeen & Anusha", coupleSd: "تاشقين ۽ انوشا", mono: "T&A",
+    hosts1: "Jallal Hyder Shah Bukhari", hosts2: "& Rubina", family: "Syed",
+    hostsSd: "سيد خاندان، جلال حيدر شاهه بخاري ۽ روبينه",
+    first: "Tashkeen", firstSub: "their son", second: "Anusha", secondSub: "daughter of Barkat Ali & Mumtaz",
+    url: "tashkeensayyad.github.io/Wedding-Invite",
+  },
+  bridal: {
+    couple: "Anusha & Tashkeen", coupleSd: "انوشا ۽ تاشقين", mono: "A&T",
+    hosts1: "Barkat Ali", hosts2: "& Mumtaz", family: "Nizamani",
+    hostsSd: "نظاماڻي خاندان، برڪت علي ۽ ممتاز",
+    first: "Anusha", firstSub: "their daughter", second: "Tashkeen", secondSub: "son of Jallal Hyder Shah Bukhari & Rubina",
+    url: "tashkeensayyad.github.io/Wedding-Invite/bridal",
+  },
+};
+const SIDE = new URLSearchParams(location.search).get("side") === "bridal" ? "bridal" : "groom";
+const TEXT = { ...SIDES[SIDE],
+  arabic: "وَمِنۡ ءَايَٰتِهِۦٓ أَنۡ خَلَقَ لَكُم مِّنۡ أَنفُسِكُمۡ أَزۡوَٰجٗا لِّتَسۡكُنُوٓاْ إِلَيۡهَا وَجَعَلَ بَيۡنَكُم مَّوَدَّةٗ وَرَحۡمَةً" };
+document.querySelectorAll("[data-k]").forEach((n) => { n.textContent = TEXT[n.dataset.k]; });
+window.SIDE = SIDE;
+// make-video.mjs hands in the QR for this side's page
+window.setQR = (svg) => { document.getElementById("qr").innerHTML = svg; };
+
+// ── the skyline and stars: a port of src/components/Sky.jsx, same seeds, a little wider so the
+//    two layers have room to slide ──
 const rng = (seed) => () => {
   seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
-const W = 1200, H = 240;
+const W = 1260, H = 240;
 function buildCity(seed, { minH, maxH, mangh, windows, gap }) {
   const r = rng(seed); const roofs = [], manghs = [], wins = []; let x = -20;
   while (x < W + 20) {
@@ -240,24 +344,24 @@ function buildCity(seed, { minH, maxH, mangh, windows, gap }) {
 const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
 (function city() {
-  const svg = document.getElementById("city");
+  const backG = document.getElementById("cityBack"), svg = document.getElementById("cityFront");
   const back = buildCity(7, { minH: 70, maxH: 150, mangh: .55, windows: 0, gap: 4 });
   const front = buildCity(27122026, { minH: 38, maxH: 104, mangh: .7, windows: .34, gap: 10 });
-  el("path", { d: back.roofs + back.manghs }, el("g", { class: "sky-back" }, svg));
+  el("path", { d: back.roofs + back.manghs }, el("g", { class: "sky-back" }, backG));
   el("path", { class: "sky-front", d: front.roofs + front.manghs }, svg);
-  const mx = 810;
+  const mx = 840;
   el("path", { class: "sky-front", d:
     `M${mx} ${H}V${H - 70}h90V${H}Z M${mx + 10} ${H - 70}a35 34 0 0 1 70 0Z M${mx + 44} ${H - 104}h2v-12h-2Z` +
     `M${mx + 100} ${H}V${H - 150}h10V${H}Z M${mx + 96} ${H - 130}h18v4h-18Z M${mx + 98} ${H - 150}a7 9 0 0 1 14 0Z M${mx + 104.2} ${H - 159}h1.6v-7h-1.6Z` }, svg);
   // the house dressed for the wedding
-  const x = 262, w = 150, top = H - 128;
+  const x = 292, w = 150, top = H - 128;
   el("path", { class: "sky-front", d: `M${x} ${H}V${top}h${w}V${H}Z` }, svg);
   el("path", { class: "sky-front", d: `M${x + w / 2 - 16} ${top}v-10h32v10Z M${x + w / 2 - 18} ${top - 10}a18 16 0 0 1 36 0Z M${x + w / 2 - 1} ${top - 26}h2v-8h-2Z` }, svg);
   const lights = el("g", { class: "sky-lights", style: "--at:.1" }, svg);
   for (let sx = x + 6; sx <= x + w - 6; sx += 9) { const len = 40 + ((sx * 7) % 50); for (let y = top + 6; y < top + len; y += 6) el("circle", { cx: sx, cy: y, r: 1.25 }, lights); }
   for (let i = 0; i < 5; i++) { const x0 = x + (w / 5) * i, x1 = x0 + w / 5; for (let t = .08; t < 1; t += .12) el("circle", { cx: x0 + (x1 - x0) * t, cy: top + 4 + Math.sin(Math.PI * t) * 12, r: 1.4 }, lights); }
   const wg = el("g", { class: "sky-wins" }, svg);
-  front.wins.filter((w) => !(w.x > 256 && w.x < 416) && !(w.x > 804 && w.x < 916)).forEach((w) =>
+  front.wins.filter((w) => !(w.x > 286 && w.x < 446) && !(w.x > 834 && w.x < 946)).forEach((w) =>
     el("rect", { x: w.x, y: w.y, width: 5, height: 8, rx: 2.5, ry: 2.5, class: w.warm ? "" : "cool", style: `--at:${w.at}` }, wg));
   const sr = rng(1226), stars = document.getElementById("stars");
   for (let i = 0; i < 140; i++) {
@@ -282,7 +386,7 @@ const SCHED = [
   ["10:30 PM", "Rasms", "رسمون"],
   ["12:00 AM", "Rukhsati", "رخصتي"],
 ];
-const ROW_Y = [566, 738, 910, 1082, 1250];
+const ROW_Y = [570, 760, 950, 1140, 1326];
 const rowsEl = document.getElementById("rows");
 const rows = SCHED.map(([tm, en, sd], i) => {
   const big = i === SCHED.length - 1;
@@ -290,50 +394,69 @@ const rows = SCHED.map(([tm, en, sd], i) => {
   r.className = "row" + (big ? " big" : "");
   r.style.top = ROW_Y[i] + "px";
   r.innerHTML = `<i class="pool"></i><div class="tm">${tm}</div><div class="ln">${LANTERN}</div>
-    <div class="ev"><div class="en">${big ? `<span class="gf">${en}</span>` : en.replace("&", "&amp;")}</div><div class="sdl sd">${sd}</div></div>`;
+    <div class="ev"><div class="en${big ? "" : " fit"}">${big ? `<span class="gf">${en}</span>` : en.replace("&", "&amp;")}</div><div class="sdl sd">${sd}</div></div>`;
   rowsEl.appendChild(r);
   return { r, pool: r.querySelector(".pool"), tm: r.querySelector(".tm"), lit: r.querySelector(".ln-lit"),
-    flame: r.querySelector(".ln-flame"), ev: r.querySelector(".ev") };
+    flame: r.querySelector(".ln-flame"), ev: r.querySelector(".ev"), en: r.querySelector(".en") };
 });
 
 // ── the gold leaf over the date, and the scratch that lifts it ──
-const band = document.getElementById("band");
-const BW = 602 * 2, BH = 59 * 2;
-band.width = BW; band.height = BH;
-const bctx = band.getContext("2d");
-// a hand's zigzag across the leaf: down-strokes leaning right, as a thumbnail scratches
+const leaf = document.getElementById("leaf");
+const LW = 820, LH = 690;
+leaf.width = LW; leaf.height = LH;
+const lctx = leaf.getContext("2d");
+// a hand's zigzag down the leaf: strokes leaning across it, as a thumbnail scratches
 const STROKE = (() => {
-  const pts = []; let x = -30, down = true;
-  while (x < BW + 60) { pts.push([x, down ? 10 : BH - 10]); x += 44; down = !down; }
+  const pts = []; let y = -40, left = true;
+  while (y < LH + 90) { pts.push([left ? 40 : LW - 40, y]); y += 78; left = !left; }
   const segs = []; let total = 0;
   for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(l); total += l; }
   return { pts, segs, total };
 })();
-function drawBand(s) {
-  bctx.globalCompositeOperation = "source-over";
-  bctx.clearRect(0, 0, BW, BH);
-  const g = bctx.createLinearGradient(0, 0, 0, BH);
+function drawLeaf(s) {
+  lctx.globalCompositeOperation = "source-over";
+  lctx.clearRect(0, 0, LW, LH);
+  const g = lctx.createLinearGradient(0, 0, 0, LH);
   g.addColorStop(0, "#f8e6b8"); g.addColorStop(.42, "#e6c47e"); g.addColorStop(.72, "#c9a35e"); g.addColorStop(1, "#a8834a");
-  bctx.fillStyle = g; bctx.fillRect(0, 0, BW, BH);
-  // the leaf's own fine texture: a soft diagonal shimmer and hairlines in from each edge
-  const sh = bctx.createLinearGradient(0, 0, BW, BH);
+  lctx.fillStyle = g; lctx.fillRect(0, 0, LW, LH);
+  const sh = lctx.createLinearGradient(0, 0, LW, LH);
   sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(.48, "rgba(255,248,220,.35)"); sh.addColorStop(.56, "rgba(255,255,255,0)");
-  bctx.fillStyle = sh; bctx.fillRect(0, 0, BW, BH);
-  bctx.strokeStyle = "rgba(110,70,20,.45)"; bctx.lineWidth = 2;
-  bctx.strokeRect(10, 10, BW - 20, BH - 20);
+  lctx.fillStyle = sh; lctx.fillRect(0, 0, LW, LH);
+  lctx.strokeStyle = "rgba(110,70,20,.45)"; lctx.lineWidth = 2.5;
+  lctx.strokeRect(16, 16, LW - 32, LH - 32);
+  lctx.strokeStyle = "rgba(110,70,20,.22)"; lctx.lineWidth = 1.2;
+  lctx.strokeRect(28, 28, LW - 56, LH - 56);
+  // a heart struck into the leaf, the one guests scratch on the site
+  lctx.save(); lctx.translate(LW / 2, LH / 2 - 10); lctx.scale(2.3, 2.3);
+  lctx.beginPath(); lctx.moveTo(0, 26);
+  lctx.bezierCurveTo(-34, 2, -30, -26, -12, -26); lctx.bezierCurveTo(-4, -26, 0, -20, 0, -14);
+  lctx.bezierCurveTo(0, -20, 4, -26, 12, -26); lctx.bezierCurveTo(30, -26, 34, 2, 0, 26); lctx.closePath();
+  lctx.restore();
+  lctx.strokeStyle = "rgba(90,40,16,.5)"; lctx.lineWidth = 3; lctx.stroke();
   if (s <= 0) return;
-  bctx.globalCompositeOperation = "destination-out";
-  bctx.lineCap = "round"; bctx.lineJoin = "round"; bctx.lineWidth = 64;
-  bctx.beginPath();
+  lctx.globalCompositeOperation = "destination-out";
+  lctx.lineCap = "round"; lctx.lineJoin = "round"; lctx.lineWidth = 150;
+  lctx.beginPath();
   const { pts, segs, total } = STROKE;
   let left = s * total;
-  bctx.moveTo(pts[0][0], pts[0][1]);
+  lctx.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length && left > 0; i++) {
     const u = Math.min(1, left / segs[i - 1]);
-    bctx.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u);
+    lctx.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u);
     left -= segs[i - 1];
   }
-  bctx.stroke();
+  lctx.stroke();
+}
+
+// lines marked .fit are made to fit the page if a name runs long
+function fit() {
+  document.querySelectorAll(".fit").forEach((n) => {
+    const max = n.clientWidth; let fs = parseFloat(getComputedStyle(n).fontSize);
+    let probe = n.firstElementChild;
+    if (!probe) { probe = document.createElement("span"); probe.textContent = n.textContent; n.textContent = ""; n.appendChild(probe); }
+    probe.style.whiteSpace = "nowrap"; probe.style.display = "inline-block";
+    while (probe.offsetWidth > max - 24 && fs > 20) { fs -= 1; n.style.fontSize = fs + "px"; }
+  });
 }
 
 // ── time ──
@@ -349,107 +472,131 @@ const fadeUp = (node, t, at, dur = 1.1, dist = 28) => {
   node.style.opacity = u; node.style.transform = `translateY(${(1 - u) * dist}px)`;
   node.style.filter = u < 1 ? `blur(${(1 - u) * 6}px)` : "none";
 };
-const LIGHT = [16.2, 17.5, 18.8, 20.1, 21.5];
-const DURATION = 32;
+// a group of lines: each comes in on its own beat, then the group leaves together
+function scene(id, t, ins, out, dur = 1.0) {
+  const g = $(id), kids = [...g.children].filter((n) => n.tagName !== "I" && n.tagName !== "CANVAS");
+  const o = eio(seg(t, out, out + .55));
+  g.style.visibility = t < ins[0] - .05 || o >= 1 ? "hidden" : "visible";
+  g.style.opacity = 1 - o;
+  g.style.transform = `translateY(${-40 * o}px)`;
+  kids.forEach((n, i) => fadeUp(n, t, ins[Math.min(i, ins.length - 1)], dur));
+}
+
+// the music's own beats, in video time (the track from 0:30): the swell, the breath, the downbeat
+// after it, and the phrase every 3s that follows
+const SWELL = 6.2, DROP = 18.15;
+const LIGHT = [27.9, 29.15, 30.4, 31.65, 32.6];
+const DURATION = 46;
 
 window.DURATION = DURATION;
 window.render = function (t) {
-  // the sky: dusk while the envelope opens, night falling as the schedule lights, midnight at the farewell
-  const p = lerp(0, .06, seg(t, 0, 8)) + .74 * eio(seg(t, 13.6, 22)) + .2 * eio(seg(t, 22, 26.5));
+  // the sky: dusk at the envelope; under the page it darkens; night falls as the schedule lights
+  const p = lerp(0, .3, seg(t, 4, 20.6)) + .55 * eio(seg(t, 26.6, 33.5)) + .15 * eio(seg(t, 33.5, 37));
   $("sky").style.setProperty("--p", p.toFixed(4));
   const moon = $("moon");
   moon.style.opacity = C(p * 4 - .3);
-  moon.style.bottom = lerp(150, 470, eo(C(p))) + "px";
-  $("city").style.transform = `translateX(${lerp(0, 50, t / DURATION)}px)`;
+  moon.style.bottom = lerp(150, 400, eo(C(p))) + "px";
+  // parallax: a slow camera drift, the near roofs passing faster than the far ones
+  const cam = t / DURATION;
+  $("cityBack").setAttribute("transform", `translate(${lerp(10, -10, cam).toFixed(2)} 0)`);
+  $("cityFront").setAttribute("transform", `translate(${lerp(30, -30, cam).toFixed(2)} 0)`);
+  $("stars").style.transform = `translateX(${lerp(4, -4, cam)}px)`;
+  moon.style.transform = `translateX(${lerp(8, -8, cam)}px)`;
 
-  // opening titles
-  fadeUp($("tBis"), t, .5, 1.6);
-  fadeUp($("tKick"), t, .9, 1.6);
-  fadeUp($("tNames"), t, 1.2, 1.8, 36);
-  fadeUp($("tSd"), t, 1.7, 1.6);
-  fadeUp($("tInv"), t, 2.1, 1.6);
-  const tOut = eio(seg(t, 4.9, 6.0));
+  // opening: already composed at t=0; a slow settle, then the seal lifts and the flap opens
+  const settle = eo(seg(t, 0, 4.4));
+  const tOut = eio(seg(t, 4.2, 5.0));
   $("titles").style.opacity = 1 - tOut;
-  $("titles").style.transform = `translateY(${-60 * tOut}px)`;
+  $("titles").style.transform = `translateY(${12 - 12 * settle - 60 * tOut}px)`;
+  $("titles").style.visibility = tOut >= 1 ? "hidden" : "visible";
 
-  // the envelope lands, the seal is pressed and lifts, the flap opens, then it sinks away
-  const land = eo(seg(t, .3, 2.3));
-  const sink = ei(seg(t, 6.4, 7.9));
-  const envT = `translateY(${(1 - land) * 140 + sink * 760}px) scale(${lerp(.86, 1, land)})`;
-  const envO = land * (1 - sink);
+  const sink = ei(seg(t, 6.0, 7.2));
+  const envT = `translateY(${sink * 860}px) scale(${lerp(1, 1.02, settle)})`;
   for (const id of ["eFace", "eFlapBack", "ePocket", "eFlap", "eSeal"]) {
-    $(id).style.transform = envT; $(id).style.opacity = envO;
+    $(id).style.transform = envT; $(id).style.opacity = 1 - sink;
+    $(id).style.visibility = sink >= 1 ? "hidden" : "visible";
   }
-  const press = seg(t, 3.0, 3.25), lift = eo(seg(t, 3.3, 4.0));
+  const press = seg(t, 2.3, 2.55), lift = eo(seg(t, 2.6, 3.3));
   const seal = $("seal");
   seal.style.transform = `translateY(${-40 * lift}px) scale(${1 - .07 * press * (1 - lift) + .14 * lift})`;
   seal.style.opacity = 1 - lift;
-  const a = 177 * eio(seg(t, 3.8, 5.2));
+  const a = 177 * eio(seg(t, 3.1, 4.4));
   const front = a < 90;
-  $("eFlap").style.visibility = front ? "visible" : "hidden";
-  $("eFlapBack").style.visibility = front ? "hidden" : "visible";
+  $("eFlap").style.visibility = front && sink < 1 ? "visible" : "hidden";
+  $("eFlapBack").style.visibility = !front && sink < 1 ? "visible" : "hidden";
   const flapT = `perspective(1800px) rotateX(${-a}deg)`;
   $("eFlap").firstElementChild.style.transform = flapT;
   $("eFlapBack").firstElementChild.style.transform = flapT;
 
-  // the card: out of the pocket, then up to full size over the city
-  const rise = eio(seg(t, 4.9, 6.5)), grow = eio(seg(t, 6.35, 8.4));
-  const k0 = 326 / 860, smallCY = 1191, outCY = smallCY - 535, heroCY = 930;
-  const push = lerp(1, 1.035, seg(t, 8.4, 13.8));
-  let k = lerp(k0, 1, grow) * push;
-  let cy = lerp(smallCY - 535 * rise, heroCY, grow);
-  const exit = eio(seg(t, 13.6, 15.0));
-  cy -= 220 * exit; k *= 1 - .06 * exit;
-  const card = $("card");
-  card.style.top = (cy - 606.5) + "px";
-  card.style.transform = `scale(${k})`;
-  // hidden until the envelope has landed: through a half-faded envelope it would show
-  card.style.opacity = (t < 2.3 ? 0 : 1) * (1 - exit);
-  card.style.zIndex = t < 6.45 ? "" : 5;
-  card.style.visibility = exit >= 1 ? "hidden" : "visible";
-  card.querySelector(".gilt").style.opacity = grow;
-  const sh = seg(t, 8.5, 10.2);
-  const sheen = card.querySelector(".sheen");
-  sheen.style.backgroundPosition = `${lerp(100, -10, eio(sh))}% 0`;
-  sheen.style.opacity = sh > 0 && sh < 1 ? 1 : 0;
-  // the date: under gold until it is scratched free
-  fadeUp($("save"), t, 9.2, 1.2, 18);
-  $("save").style.opacity *= 1 - exit;
-  drawBand(eio(seg(t, 10.6, 12.1)));
-  band.style.opacity = 1 - seg(t, 12.0, 12.5);
+  // the letter: out of the pocket, then open to the whole screen on the swell
+  const rise = eio(seg(t, 4.5, 5.7)), grow = eio(seg(t, 5.75, 7.0));
+  const k0 = 300 / 1080, smallCY = 1230, upCY = smallCY - 560;
+  const k = lerp(k0, 1, grow);
+  const cy = lerp(lerp(smallCY, upCY, rise), 960, grow);
+  const leave = eio(seg(t, 20.0, 21.0));
+  const pg = $("page");
+  pg.style.top = (cy - 960) + "px";
+  pg.style.transform = `scale(${k * (1 + .06 * leave)})`;
+  pg.style.opacity = (1 - leave);
+  pg.style.zIndex = t < 5.6 ? "" : 5;
+  pg.style.visibility = leave >= 1 ? "hidden" : "visible";
+  const sh = seg(t, 6.6, 8.6);
+  $("sheen").style.backgroundPosition = `${lerp(100, -10, eio(sh))}% 0`;
+  $("sheen").style.opacity = sh > 0 && sh < 1 ? 1 : 0;
 
-  // the evening, hour by hour
-  const sIn = (at, d) => fadeUp(d, t, at, 1.2);
-  const sOut = eio(seg(t, 23.1, 24.0));
+  // the card's text, a page at a time
+  scene("pHosts", t, [6.5, 6.75, 7.2, 7.4, 7.9, 8.6, 9.0], 10.5);
+  scene("pTitle", t, [10.95, 11.35, 11.9, 12.15], 13.9);
+  scene("pCouple", t, [14.3, 14.6, 14.95, 15.2, 15.5, 15.8], 17.0, .9);
+  // the date: the leaf is on it when the page turns, scratched through the breath in the music,
+  // gone on the downbeat
+  // the page comes in as one piece, leaf and all, so the date never shows through a half-faded leaf
+  const dIn = eo(seg(t, 17.2, 17.65)), dOut = eio(seg(t, 20.0, 20.55));
+  $("pDate").style.visibility = t < 17.15 || dOut >= 1 ? "hidden" : "visible";
+  $("pDate").style.opacity = dIn * (1 - dOut);
+  $("pDate").style.transform = `translateY(${18 * (1 - dIn) - 40 * dOut}px)`;
+  fadeUp($("dSeat"), t, 18.6, 1.0);
+  drawLeaf(eio(seg(t, 17.75, 18.12)));
+  leaf.style.opacity = 1 - seg(t, 18.08, 18.35);
+
+  // the verse, over the darkening sky
+  const vOut = eio(seg(t, 26.0, 26.6));
+  $("verse").style.visibility = t < 20.4 || vOut >= 1 ? "hidden" : "visible";
+  $("verse").style.opacity = 1 - vOut;
+  $("vScrim").style.opacity = eo(seg(t, 20.2, 21.2));
+  fadeUp($("v0"), t, 20.6, 1.2); fadeUp($("v1"), t, 21.0, 1.6); fadeUp($("v2"), t, 22.3, 1.4); fadeUp($("v3"), t, 23.4, 1.2);
+
+  // the evening, hour by hour: a lantern lights on each phrase
+  const sOut = eio(seg(t, 35.0, 35.6));
   $("sched").style.opacity = 1 - sOut;
   $("sched").style.transform = `translateY(${-50 * sOut}px)`;
-  $("sched").style.visibility = t < 14 || sOut >= 1 ? "hidden" : "visible";
-  sIn(14.4, $("sKick")); sIn(14.7, $("sTitle")); sIn(15.0, $("sSd"));
-  const th = eo(seg(t, 15.0, 16.4));
+  $("sched").style.visibility = t < 26.4 || sOut >= 1 ? "hidden" : "visible";
+  fadeUp($("sKick"), t, 26.6, 1.1); fadeUp($("sTitle"), t, 26.8, 1.1); fadeUp($("sSd"), t, 27.0, 1.1);
+  const th = eo(seg(t, 27.0, 28.4));
   $("thread").style.clipPath = `inset(0 0 ${100 - th * 100}% 0)`;
   rows.forEach((row, i) => {
-    const appear = eo(seg(t, 15.2 + i * .14, 16.2 + i * .14));
-    const lit = eo(seg(t, LIGHT[i], LIGHT[i] + .9));
+    const appear = eo(seg(t, 27.1 + i * .14, 28.0 + i * .14));
+    const lit = eo(seg(t, LIGHT[i], LIGHT[i] + .8));
     row.r.style.opacity = appear;
     row.r.style.transform = `translateY(${(1 - appear) * 22}px)`;
     row.lit.style.opacity = lit;
-    row.flame.style.opacity = eo(seg(t, LIGHT[i] + .25, LIGHT[i] + 1.1));
+    row.flame.style.opacity = eo(seg(t, LIGHT[i] + .2, LIGHT[i] + 1));
     row.pool.style.opacity = lit;
     row.tm.style.color = `rgba(247,227,181,${lerp(.4, 1, lit)})`;
     row.ev.style.opacity = lerp(.42, 1, lit);
   });
 
-  // farewell
-  const cOn = t > 23.6;
-  $("close").style.visibility = cOn ? "visible" : "hidden";
-  [24.0, 24.3, 24.75, 25.2, 25.6, 25.95, 26.4, 26.7, 27.0, 27.6].forEach((at, i) => fadeUp($("c" + i), t, at, 1.3));
+  // farewell: where and how to answer
+  $("close").style.visibility = t > 35.4 ? "visible" : "hidden";
+  $("close").firstElementChild.style.opacity = eo(seg(t, 35.4, 36.4));
+  [35.6, 35.95, 36.3, 36.7, 37.0, 37.3, 37.7, 38.6].forEach((at, i) => fadeUp($("c" + i), t, at, 1.2));
 
-  $("black").style.opacity = 1 - eo(seg(t, 0, .8)) + ei(seg(t, DURATION - 1.2, DURATION));
+  $("black").style.opacity = ei(seg(t, DURATION - 1.3, DURATION));
 };
 
 window.ready = (async () => {
   await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
-  const art = new Image(); art.src = "../../src/assets/card-web.webp"; await art.decode();
+  const corner = new Image(); corner.src = "../../src/assets/orn-corner.webp"; await corner.decode();
   await document.fonts.load("50px 'Noto Naskh Arabic'", "بسم");
   await document.fonts.load("64px Lateef", "تاشقين");
   await document.fonts.load("600 56px Lateef", "رخصتي");
@@ -460,6 +607,7 @@ window.ready = (async () => {
   await document.fonts.load("600 48px 'Cormorant Garamond'", "G");
   await document.fonts.load("400 48px 'Cormorant Garamond'", "G");
   await document.fonts.ready;
+  fit();
   return true;
 })();
 const q = new URLSearchParams(location.search).get("t");

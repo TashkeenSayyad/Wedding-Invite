@@ -1,8 +1,9 @@
 // Renders the Baarat & Rukhsati video invitation: out/baarat-rukhsati-invite.mp4, 1080×1920, 30fps,
-// set to the same Alfaaz instrumental the site plays.
+// set to the same Alfaaz instrumental the site plays, and its cover, out/baarat-rukhsati-invite.jpg.
 //
-//   node scripts/make-video.mjs            # the whole video
-//   node scripts/make-video.mjs --still 12  # one frame, out/video-frame.png, for checking a moment
+//   node scripts/make-video.mjs                    # the groom's side's video and cover
+//   node scripts/make-video.mjs --bridal           # the bride's family's: …-bridal.mp4 / .jpg
+//   node scripts/make-video.mjs --still 12 [--bridal]  # one frame, out/video-frame.png
 //
 // The scene is scripts/video/scene.html. It has no animation of its own: render(t) sets the frame
 // for time t, so this steps t, screenshots, and hands the frames to ffmpeg. The output is the same
@@ -13,6 +14,8 @@ import { mkdirSync, rmSync, existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 import os from "node:os";
+import QRCode from "qrcode";
+import { SITE } from "../src/config.js";
 
 // Playwright is not a dependency of the site; the cloud sessions have it installed globally.
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -21,26 +24,36 @@ const scene = pathToFileURL(path.join(root, "scripts/video/scene.html")).href;
 const out = path.join(root, "out");
 const frames = path.join(out, "video-frames");
 const FPS = 30;
-// The track is quiet for its first half minute and opens out at ~0:35, so the video starts it
-// at 0:30: the envelope opens on the soft part and the lanterns light as the music fills in.
+// The track is quiet for its first half minute and opens out at ~0:36, so the video starts it at
+// 0:30: the envelope opens on the soft part, the letter opens on the swell (6.2s in), the date is
+// revealed on the downbeat after the breath (18.15s), and the video ends as the track falls quiet.
 const MUSIC = path.join(root, "public/assets/music.mp3");
 const MUSIC_FROM = 30;
+
+const args = process.argv.slice(2);
+const BRIDAL = args.includes("--bridal");
+const NAME = "baarat-rukhsati-invite" + (BRIDAL ? "-bridal" : "");
+// the QR on the last page opens this side's own page: wine on pale gold, the polarity every
+// phone camera reads (as on the printed QR from npm run links)
+const qr = await QRCode.toString(SITE + (BRIDAL ? "bridal/" : ""), {
+  type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#4a0d1a", light: "#f7e3b5" },
+});
 
 const launch = () => chromium.launch();
 async function page(browser) {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await p.goto(scene);
+  await p.goto(scene + (BRIDAL ? "?side=bridal" : ""));
   await p.evaluate(() => window.ready);
+  await p.evaluate((svg) => window.setQR(svg), qr);
   return p;
 }
 
 mkdirSync(out, { recursive: true });
-const args = process.argv.slice(2);
 
-if (args[0] === "--still") {
+if (args.includes("--still")) {
   const browser = await launch();
   const p = await page(browser);
-  await p.evaluate((t) => window.render(t), +args[1] || 0);
+  await p.evaluate((t) => window.render(t), +args[args.indexOf("--still") + 1] || 0);
   const file = path.join(out, "video-frame.png");
   await p.screenshot({ path: file });
   await browser.close();
@@ -69,7 +82,12 @@ await Promise.all(Array.from({ length: workers }, async (_, w) => {
   await browser.close();
 }));
 
-const file = path.join(out, "baarat-rukhsati-invite.mp4");
+// the cover is the first frame — the names over the envelope, before anything moves, which is also
+// what a chat shows for the video before it is played. It carries no date: the date is the reveal.
+execFileSync("ffmpeg", ["-y", "-v", "error", "-i", path.join(frames, "f00000.png"), "-q:v", "2",
+  path.join(out, NAME + ".jpg")], { stdio: "inherit" });
+
+const file = path.join(out, NAME + ".mp4");
 const audio = existsSync(MUSIC)
   ? ["-ss", String(MUSIC_FROM), "-t", String(DURATION), "-i", MUSIC]
   : [];
