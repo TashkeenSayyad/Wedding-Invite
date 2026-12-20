@@ -4,8 +4,6 @@
      in seconds, and scripts/make-video.mjs steps t frame by frame and screenshots each one. So the
      video is identical on every run, and a frame can be checked on its own with ?t=12.5.
      ?side=bridal gives the bride's family's version (see SIDES below).
-     ?still=card and ?still=evening give the two still images, for sending as pictures: the whole
-     invitation on one card, and the evening with its lanterns, the venue and the QR.
 
      It is shot, not laid out. An envelope lies on a Sindhi ajrak cloth by lamplight, its names
      stamped in gold foil. The flap opens, the card is drawn out and lifted to the camera, and its
@@ -133,11 +131,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0206}
 
 #qr{width:330px;height:330px;margin:0 auto;padding:20px;background:#f7e3b5;border-radius:4px;position:relative;
   box-shadow:0 0 0 3px #c9a35e,0 0 0 14px rgba(18,4,11,.7),0 0 0 16px rgba(201,163,94,.55),0 30px 60px rgba(0,0,0,.6)}
-#qr svg,#qr2 svg{display:block;width:100%;height:100%}
-#qr2{width:260px;height:260px;padding:16px;background:#f7e3b5;border-radius:4px;flex:none;
-  box-shadow:0 0 0 3px #c9a35e,0 0 0 11px rgba(18,4,11,.7),0 0 0 13px rgba(201,163,94,.55),0 24px 50px rgba(0,0,0,.6)}
-#eRows{position:absolute;left:0;top:486px;width:1080px;height:1200px;transform:scale(.74);transform-origin:50% 0}
-#eRows .halo{opacity:.42}
+#qr svg{display:block;width:100%;height:100%}
 
 .bokeh{position:absolute;inset:0;pointer-events:none}
 .bokeh{filter:blur(2.5px)}
@@ -260,26 +254,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0206}
         <div class="fit glow" style="margin-top:44px;font-size:46px;color:var(--gold-p)" data-k="url"></div>
       </div>
     </div>
-
-    <!-- the still: the evening, its lanterns all lit, the venue and the QR (?still=evening) -->
-    <div id="eve" class="L" style="visibility:hidden">
-      <i class="scrim" style="top:30px;height:1640px"></i>
-      <div class="col fit" style="top:92px;font-size:40px;letter-spacing:.24em;padding-left:.24em"><span class="sc foil lt">Sunday · 27 December 2026</span></div>
-      <div class="col it fit" style="top:140px;font-size:200px"><span class="foil">The Evening</span></div>
-      <div class="col sd glow" style="top:352px;font-size:68px;color:var(--gold-p)">ڏينهن جي ترتيب</div>
-      <div id="eRows"><div class="chain" style="top:-40px;height:920px"></div></div>
-      <div class="col em glow" style="top:1346px;font-size:48px">Kindly be seated by 7:00 PM</div>
-      <div style="position:absolute;left:0;right:0;top:1452px;display:flex;justify-content:center;align-items:center;gap:52px">
-        <div id="qr2"></div>
-        <div style="text-align:left;white-space:nowrap">
-          <div style="font-size:50px;letter-spacing:.1em"><span class="sc foil" style="padding:0">Nerunkot Hall</span></div>
-          <div class="em glow" style="font-size:42px;margin-top:2px">Qasimabad · Hyderabad</div>
-          <div class="sd glow" style="font-size:46px;color:var(--gold-p);direction:rtl;text-align:right">نيرون ڪوٽ هال، قاسم آباد</div>
-          <div style="font-size:30px;letter-spacing:.2em;margin-top:16px"><span class="sc foil lt" style="padding:0">RSVP · Map · Calendar</span></div>
-        </div>
-      </div>
-      <div class="col fit glow" style="top:1756px;font-size:40px;color:var(--gold-p)" data-k="url"></div>
-    </div>
   </div>
 
   <!-- ══ the table and the card, in 3D ══ -->
@@ -346,24 +320,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0206}
           <div class="col em ink" id="dSeat" style="top:1580px;font-size:60px">Kindly be seated by 7:00 PM</div>
         </div>
 
-        <!-- the still: the whole invitation on one card (?still=card) -->
-        <div class="pg" id="pAll" style="visibility:hidden">
-          <div class="col ar" style="top:456px;font-size:50px"><span class="foil">بسم الله الرحمٰن الرحيم</span></div>
-          <div class="col sc fit" style="top:578px;font-size:40px;letter-spacing:.06em;padding-left:.06em;left:180px;right:180px"><span class="foil" data-k="hosts1"></span></div>
-          <div class="col sc" style="top:630px;font-size:40px;letter-spacing:.06em;padding-left:.06em"><span class="foil" data-k="hosts2"></span></div>
-          <div class="col sc fit" style="top:680px;font-size:112px;letter-spacing:.26em;padding-left:.26em;left:150px;right:150px"><span class="foil" data-k="family"></span></div>
-          <div class="col em ink" style="top:834px;font-size:48px">invite you to the</div>
-          <div class="col it fit" style="top:900px;font-size:168px;left:140px;right:140px"><span class="foil">Baarat &amp; &thinsp;Rukhsati</span></div>
-          <div class="col sc fit" style="top:1086px;font-size:98px;letter-spacing:.12em;padding-left:.12em;left:150px;right:150px"><span class="foil" data-k="first"></span></div>
-          <div class="col em ink" style="top:1204px;font-size:44px" data-k="firstSub"></div>
-          <div class="col it" style="top:1250px;font-size:132px"><span class="foil">&amp;</span></div>
-          <div class="col sc fit" style="top:1372px;font-size:98px;letter-spacing:.12em;padding-left:.12em;left:150px;right:150px"><span class="foil" data-k="second"></span></div>
-          <div class="col em ink fit" style="top:1490px;font-size:44px;left:150px;right:150px" data-k="secondSub"></div>
-          <div class="col" style="top:1572px"><img src="../../src/assets/orn-band.webp" style="width:440px"></div>
-          <div class="col sc fit" style="top:1616px;font-size:46px;letter-spacing:.1em;padding-left:.1em;left:150px;right:150px"><span class="foil">Sunday · 27 December 2026 · 7 PM</span></div>
-          <div class="col em ink fit" style="top:1680px;font-size:46px;left:150px;right:150px">Nerunkot Hall · Qasimabad, Hyderabad</div>
-        </div>
-
         <div id="cardLight"></div>
         <div id="cardSheen"></div>
       </div>
@@ -402,7 +358,7 @@ const TEXT = { ...SIDES[SIDE],
 document.querySelectorAll("[data-k]").forEach((n) => { n.textContent = TEXT[n.dataset.k]; });
 window.SIDE = SIDE;
 // make-video.mjs hands in the QR for this side's page
-window.setQR = (svg) => { document.getElementById("qr").innerHTML = svg; document.getElementById("qr2").innerHTML = svg; };
+window.setQR = (svg) => { document.getElementById("qr").innerHTML = svg; };
 
 const $ = (id) => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
@@ -722,17 +678,6 @@ const rows = SCHED.map(([tm, en, sd], i) => {
     flame: r.querySelector(".ln-flame"), ev: r.querySelector(".ev") };
 });
 
-// the same lanterns for the evening still, closer together and all lit; the second hour's line wraps
-const E_TOPS = [0, 196, 452, 648, 844];
-SCHED.forEach(([tm, en, sd], i) => {
-  const big = i === SCHED.length - 1, r = document.createElement("div");
-  r.className = "row" + (big ? " big" : "");
-  r.style.top = E_TOPS[i] + "px";
-  r.innerHTML = `<i class="halo"></i><div class="tm sc"><span class="foil lt">${tm}</span></div><div class="ln">${LANTERN}</div>
-    <div class="ev"><div class="en ${big ? "" : "ink glow"}">${big ? `<span class="foil">${en}</span>` : en.replace("&", "&amp;")}</div><div class="sdl sd glow" style="color:var(--gold-p)">${sd}</div></div>`;
-  $("eRows").appendChild(r);
-});
-
 // ── the gold leaf over the date: a crinkled foil, lit once, and the scratch that lifts it ──
 const leaf = $("leaf"), LW = 740, LH = 860;
 leaf.width = LW; leaf.height = LH;
@@ -1037,33 +982,6 @@ window.render = function (t) {
   $("black").style.opacity = ei(seg(t, DURATION - 1.4, DURATION)).toFixed(3);
 };
 
-// the two stills, built on a settled frame of the film: the card at rest, and the night at the end
-window.still = function (kind) {
-  if (kind === "card") {
-    render(9.4);
-    for (const id of ["pHosts", "pTitle", "pCouple", "pDate"]) show($(id), false);
-    show($("pAll"), true);
-    $("card").style.transform = "none";
-    $("cardSheen").style.opacity = 0;
-    // a still light from the upper left, the foil lit as it is in the film when the card comes to rest
-    for (const [id, e] of [["fl1", 40], ["fl2", 58]]) { $(id).setAttribute("azimuth", 235); $(id).setAttribute("elevation", e); }
-    $("cardLight").style.background = "radial-gradient(70% 45% at 34% 26%,rgba(255,226,180,.45),transparent 70%),radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.5))";
-  } else {
-    render(44);
-    show($("close"), false); show($("eve"), true);
-    // a page set visible keeps showing through its hidden parent, so the card still's is put away
-    show($("pAll"), false);
-    // the roofs drop to a band along the foot of the picture, under the URL
-    for (const [id, dy] of [["cityFar", 210], ["cityMid", 190], ["city", 150]]) $(id).style.transform = `translateY(${dy}px)`;
-    $("cityHaze").style.transform = "translateY(150px)";
-    $("bokehNight").style.transform = "translate(0,150px)"; $("bokehNight").style.opacity = .7;
-    // the moon in the open sky to the right of the two short hours, clear of every line
-    $("moon").style.bottom = "880px"; $("moon").style.right = "5%"; $("moon").style.opacity = .9;
-  }
-  $("leak").style.opacity = 0; $("black").style.opacity = 0;
-  $("grain").style.opacity = .05;
-};
-
 window.ready = (async () => {
   await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
   await window.cardReady;
@@ -1075,8 +993,7 @@ window.ready = (async () => {
   return true;
 })();
 const q = new URLSearchParams(location.search).get("t");
-const STILL = new URLSearchParams(location.search).get("still");
-window.ready.then(() => (STILL ? still(STILL) : render(q ? +q : 0)));
+window.ready.then(() => render(q ? +q : 0));
 </script>
 </body>
 </html>

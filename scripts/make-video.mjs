@@ -4,9 +4,6 @@
 //   node scripts/make-video.mjs                    # the groom's side's video and cover
 //   node scripts/make-video.mjs --bridal           # the bride's family's: …-bridal.mp4 / .jpg
 //   node scripts/make-video.mjs --still 12 [--bridal]  # one frame, out/video-frame.png
-//   node scripts/make-video.mjs --images [--bridal]    # the two still images for sending as pictures:
-//        out/baarat-rukhsati-card[-bridal].jpg (the whole invitation on the card) and
-//        out/baarat-rukhsati-evening[-bridal].jpg (the lanterns, the venue and the QR), 2160×3840
 //
 // The scene is scripts/video/scene.html. It has no animation of its own: render(t) sets the frame
 // for time t, so this steps t, screenshots, and hands the frames to ffmpeg. The output is the same
@@ -43,8 +40,8 @@ const qr = await QRCode.toString(SITE + (BRIDAL ? "bridal/" : ""), {
 });
 
 const launch = () => chromium.launch();
-async function page(browser, scale = 1) {
-  const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: scale });
+async function page(browser) {
+  const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await p.goto(scene + (BRIDAL ? "?side=bridal" : ""));
   await p.evaluate(() => window.ready);
   await p.evaluate((svg) => window.setQR(svg), qr);
@@ -61,20 +58,6 @@ if (args.includes("--still")) {
   await p.screenshot({ path: file });
   await browser.close();
   console.log(file);
-  process.exit(0);
-}
-
-if (args.includes("--images")) {
-  // at twice the stage's size, so the type stays sharp when a phone zooms in on it
-  const browser = await launch();
-  const p = await page(browser, 2);
-  for (const kind of ["card", "evening"]) {
-    await p.evaluate((k) => window.still(k), kind);
-    const file = path.join(out, `baarat-rukhsati-${kind}${BRIDAL ? "-bridal" : ""}.jpg`);
-    await p.screenshot({ path: file, type: "jpeg", quality: 90 });
-    console.log(file);
-  }
-  await browser.close();
   process.exit(0);
 }
 
