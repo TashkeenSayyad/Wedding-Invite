@@ -5,13 +5,14 @@
      video is identical on every run, and a frame can be checked on its own with ?t=12.5.
      ?side=bridal gives the bride's family's version (see SIDES below).
 
-     This is not the card filmed: the card is a portrait page meant to be read all at once, and on a
-     phone screen its lines are too small to read in the seconds a video gives them. So the letter
-     comes out of the envelope and opens into a full-screen page, and the card's text is set on it
-     line by line at a size made for the screen — the hosts, the title, the couple, then the date
-     under a leaf of gold that is scratched away. The scene changes fall on the music (Alfaaz from
-     0:30): the swell at 6.2s, the breath at 17.6s and the downbeat after it at 18.15s, then a phrase
-     every 3s. -->
+     It is shot, not laid out. An envelope lies on a Sindhi ajrak cloth by lamplight, its names
+     stamped in gold foil. The flap opens, the card is drawn out and lifted to the camera, and its
+     text changes on the card page by page — every gold line is lit foil (an SVG lighting filter
+     whose light moves with the card), on a card stock with a pressed ajrak watermark, inside a
+     Mughal arch. Then the camera passes through the arch into the night over Hyderabad: the
+     verse, the lanterns of the schedule on a pan down their chain, and the farewell over the
+     lit city. The scene changes fall on the music (Alfaaz from 0:30): the swell at 6.2s, the
+     breath at 17.6s and the downbeat after it at 18.15s, then a phrase every 3s. -->
 <html lang="sd">
 <head>
 <meta charset="utf-8">
@@ -27,264 +28,309 @@
 @font-face{font-family:'Lateef';font-weight:400;size-adjust:135%;src:url(../../src/assets/fonts/lateef-400.woff2)}
 @font-face{font-family:'Lateef';font-weight:600;size-adjust:135%;src:url(../../src/assets/fonts/lateef-600.woff2)}
 
-:root{
-  --gold:#c9a35e; --gold-l:#f4c05b; --gold-p:#f7e3b5; --gold-d:#a8834a;
-  --gold-line:rgba(201,163,94,.62); --gold-hair:rgba(201,163,94,.26);
-  --chalk:#f7efe1; --chalk-d:rgba(247,239,225,.92);
-}
+:root{--gold-p:#f7e3b5;--gold-l:#f4c05b;--ivory:#f5ead6}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#12040b}
-#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--chalk);
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0206}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--ivory);
   font-family:'Cormorant Garamond',serif;-webkit-font-smoothing:antialiased}
+.L{position:absolute;inset:0}
 .col{position:absolute;left:60px;right:60px;text-align:center;white-space:nowrap}
 .wrap{white-space:normal}
-.gf{background:linear-gradient(180deg,#fff3d4,#f0cd88 40%,#c9a35e 74%,#a8834a);
-  -webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .25em}
-.it{font-family:'Italianno',cursive;line-height:1}
-.sc{font-family:'Cormorant SC',serif;font-weight:600;text-transform:uppercase}
-.em{font-style:italic;color:var(--gold-p)}
+.it{font-family:'Italianno',cursive;line-height:1;font-weight:400}
+.sc{font-family:'Cormorant SC',serif;font-weight:700;text-transform:uppercase}
+.em{font-style:italic}
 .sd{font-family:'Lateef','Noto Naskh Arabic',serif;font-language-override:'SND';direction:rtl;unicode-bidi:isolate}
-.kick{font-family:'Cormorant SC',serif;font-weight:700;text-transform:uppercase;color:var(--gold-l)}
+.ar{font-family:'Noto Naskh Arabic',serif;direction:rtl}
+/* gold foil: a metal ramp for the colour, then lit by the #foil filter, whose light moves */
+.foil{background:linear-gradient(172deg,#7a5418 0%,#e9c77d 16%,#fff3cf 27%,#c79a4a 40%,#8c6223 52%,#f2d89a 66%,#fff6dc 74%,#b48539 86%,#6d4a16 100%);
+  background-size:100% 160%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:url(#foil);
+  padding:0 .3em}
+.foil.lt{background-image:linear-gradient(172deg,#c08f3e 0%,#f6dc9c 20%,#fff7e0 34%,#e6c27a 52%,#fff1cc 70%,#d2a452 88%,#b07e30 100%)}
+/* ink pressed into the stock */
+.ink{color:var(--ivory);text-shadow:0 -1px 0 rgba(20,2,8,.55),0 1px 0 rgba(255,225,190,.12)}
+.ink-g{color:var(--gold-p);text-shadow:0 -1px 0 rgba(20,2,8,.55),0 1px 0 rgba(255,225,190,.12)}
+.glow{text-shadow:0 0 18px rgba(255,200,120,.35),0 2px 6px rgba(5,2,14,.8)}
 
-/* ═ sky (the site's Sky.jsx, with --p written per frame instead of per scroll) ═ */
-.sky{position:absolute;inset:0;--p:0}
-.sky > i{position:absolute;inset:0}
-.sky-dusk{background:linear-gradient(180deg,#3d0b1b 0%,#6e1830 34%,#9c2f35 62%,#c9573a 82%,#e8924a 100%)}
-.sky-night{opacity:calc(var(--p)*1.15);
-  background:linear-gradient(180deg,#070a22 0%,#121640 40%,#28204e 70%,#4a2550 88%,#6a2f4a 100%)}
-.sky-stars{position:absolute;left:-20px;right:-20px;top:0;height:62%}
-.sky-stars i{position:absolute;border-radius:50%;background:#fff6e0;
-  opacity:clamp(0,calc((var(--p) - var(--at))*7),var(--o))}
-.sky-moon{position:absolute;right:11%;width:92px;height:92px}
-.sky-moon::before{content:'';position:absolute;inset:-130%;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,236,190,.2),rgba(255,236,190,.05) 40%,transparent 66%)}
-.sky-moon i{position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle at 34% 40%,#fff8e4,#f1dca8 60%,#d9bd7e);
-  -webkit-mask:radial-gradient(circle at 72% 36%,transparent 46%,#000 47.5%)}
-.sky-haze{top:auto!important;height:760px;bottom:0;
-  background:linear-gradient(180deg,transparent,rgba(255,170,90,calc(.28 - var(--p)*.24)) 70%,rgba(255,190,110,calc(.4 - var(--p)*.32)))}
-/* two layers of city, so they can move at different speeds: the far roofs drift, the near ones pass */
-.sky-city{position:absolute;left:-90px;bottom:0;width:1260px;height:400px}
-.sky-back path{fill:#2a0a1c;opacity:.75}
-.sky-front{fill:#12040b}
-.sky-wins rect{fill:#ffc56a;opacity:clamp(0,calc((var(--p) - var(--at))*14),.92)}
-.sky-wins rect.cool{fill:#ffe6b0}
-.sky-lights circle{fill:#ffd27a;opacity:clamp(0,calc((var(--p) - var(--at))*12),1)}
-.grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.vig{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(125% 85% at 50% 42%,transparent 58%,rgba(18,3,9,.62) 100%)}
-.black{position:absolute;inset:0;background:#0b0206;pointer-events:none}
-/* a soft dark ground behind text that sits on the open sky */
-.scrim{position:absolute;left:-80px;right:-80px;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(10,3,14,.5),rgba(10,3,14,.28) 60%,transparent)}
-
-.ajrak{position:absolute;inset:0;pointer-events:none;background-size:168px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f7e3b5' stroke-width='.7' opacity='.75'%3E%3Cpath d='M0 0h72M0 72h72M0 0v72M72 0v72'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f7e3b5' stroke-width='.85'%3E%3Ccircle cx='0' cy='0' r='11'/%3E%3Ccircle cx='0' cy='0' r='5.5'/%3E%3Ccircle cx='72' cy='0' r='11'/%3E%3Ccircle cx='72' cy='0' r='5.5'/%3E%3Ccircle cx='0' cy='72' r='11'/%3E%3Ccircle cx='0' cy='72' r='5.5'/%3E%3Ccircle cx='72' cy='72' r='11'/%3E%3Ccircle cx='72' cy='72' r='5.5'/%3E%3Cpath d='M36 24c5 6 5 11 0 17-5-6-5-11 0-17z'/%3E%3Cpath d='M24 36c6-5 11-5 17 0-6 5-11 5-17 0z'/%3E%3Ccircle cx='36' cy='36' r='3.4'/%3E%3C/g%3E%3Cg fill='%23f7e3b5'%3E%3Ccircle cx='0' cy='0' r='1.8'/%3E%3Ccircle cx='72' cy='0' r='1.8'/%3E%3Ccircle cx='0' cy='72' r='1.8'/%3E%3Ccircle cx='72' cy='72' r='1.8'/%3E%3Ccircle cx='36' cy='36' r='1.5'/%3E%3Ccircle cx='36' cy='0' r='1.1'/%3E%3Ccircle cx='0' cy='36' r='1.1'/%3E%3Ccircle cx='72' cy='36' r='1.1'/%3E%3Ccircle cx='36' cy='72' r='1.1'/%3E%3C/g%3E%3C/svg%3E")}
-
-/* ═ the envelope: every part is a stage-level box the size of the envelope, sharing one
-   transform, so the letter can slide between the face and the pocket by z-index alone ═ */
-.ep{position:absolute;left:130px;top:960px;width:820px;height:547px;transform-origin:50% 50%}
-.face{border-radius:3px;overflow:hidden;background:linear-gradient(158deg,#2a0710,#120306 82%);
-  border:2px solid var(--gold-line);
-  box-shadow:0 80px 160px rgba(0,0,0,.85),0 20px 50px rgba(0,0,0,.6),inset 0 0 140px rgba(0,0,0,.7)}
-.face .ajrak{opacity:.09}
-.pocket-in{position:absolute;inset:0;border-radius:3px;overflow:hidden;
-  clip-path:polygon(0 0,0 100%,100% 100%,100% 0,50% 60%);
-  background:linear-gradient(158deg,#b32a46,#7d1a30 88%);box-shadow:inset 0 40px 80px rgba(50,8,20,.45)}
-.pocket-in .ajrak{opacity:.1}
-.pocket-in::after{content:'';position:absolute;inset:0;
-  background:
-    linear-gradient(to bottom right,transparent calc(50% - 1.4px),rgba(247,227,181,.75) 50%,transparent calc(50% + 1.4px)) left top/50.2% 60% no-repeat,
-    linear-gradient(to bottom left,transparent calc(50% - 1.4px),rgba(247,227,181,.75) 50%,transparent calc(50% + 1.4px)) right top/50.2% 60% no-repeat}
-.rule{position:absolute;inset:16px;border:2px solid rgba(247,227,181,.6)}
-.rule::after{content:'';position:absolute;inset:9px;border:1px solid var(--gold-hair)}
-.flap-in{position:absolute;top:0;left:0;width:100%;height:60%;transform-origin:top center;
-  clip-path:polygon(0 0,100% 0,50% 100%);overflow:hidden;
-  background:linear-gradient(200deg,#9b2340,#661527 90%)}
-.flap-in.back{background:linear-gradient(20deg,#5a1222,#7d1a30 90%)}
-.flap-in .ajrak{opacity:.1}
-.seal{position:absolute;left:50%;top:56%;width:200px;height:200px;margin:-100px 0 0 -100px;
-  filter:drop-shadow(0 14px 28px rgba(20,2,8,.65))}
+/* ═ the table ═ */
+#view{position:absolute;inset:0;perspective:2400px;perspective-origin:540px 960px;overflow:hidden}
+#table{position:absolute;left:-1160px;top:-1340px;width:3400px;height:4600px}
+#cloth{position:absolute;inset:0}
+#clothLight{position:absolute;inset:0}
+.env{position:absolute;left:1360px;top:1740px;width:680px;height:1120px;perspective:2200px}
+.env > *{position:absolute;inset:0}
+#envShadow{inset:-10px -30px -50px -20px;background:rgba(2,1,8,.82);filter:blur(34px);transform:translate(26px,40px)}
+#cardShadow{position:absolute;left:1400px;width:600px;height:1067px;background:rgba(2,1,8,.75);filter:blur(30px);opacity:0}
+#liner{border-radius:4px;overflow:hidden}
+#pocket{z-index:2;clip-path:polygon(0 0,50% 30%,100% 0,100% 100%,0 100%);border-radius:4px}
+#flap{height:493px;transform-origin:50% 0;transform-style:preserve-3d}
+#flapFront,#flapBack{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%)}
+#flapBack{transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%)!important}
+.seal{position:absolute;left:240px;top:318px;width:200px;height:200px}
 .seal svg{width:100%;height:100%;overflow:visible}
 
-/* ═ the letter, which opens into the full-screen page the card's text is set on ═ */
-#page{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 50%}
-#page .ground{position:absolute;inset:0;border-radius:4px;overflow:hidden;
-  background:radial-gradient(120% 80% at 50% 40%,#5a1121,#3a0914 60%,#22050c);
-  box-shadow:0 60px 140px rgba(12,1,5,.85),0 0 0 3px var(--gold-line)}
-#page .ground .ajrak{opacity:.05}
-#page .frame{position:absolute;inset:46px;border:2.5px solid var(--gold-line)}
-#page .frame::after{content:'';position:absolute;inset:12px;border:1.2px solid var(--gold-hair)}
-#page .cn{position:absolute;width:280px;height:280px;-webkit-mask:radial-gradient(circle at 0 0,#000 58%,transparent 92%);background:url(../../src/assets/orn-corner.webp) no-repeat 0 0/100%}
-#page .cn.tl{left:30px;top:30px}
-#page .cn.tr{right:30px;top:30px;transform:scaleX(-1)}
-#page .cn.bl{left:30px;bottom:30px;transform:scaleY(-1)}
-#page .cn.br{right:30px;bottom:30px;transform:scale(-1,-1)}
-#page .sheen{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;
-  background:linear-gradient(115deg,transparent 38%,rgba(255,236,190,0) 42%,rgba(255,236,190,.18) 50%,rgba(255,236,190,0) 58%,transparent 62%);
-  background-size:300% 100%}
-.ps{position:absolute;inset:0}
-#leaf{position:absolute;left:130px;top:672px;width:820px;height:690px}
+/* ═ the card ═ */
+#card{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 50%}
+.env #card{z-index:1}
+#card .stock{position:absolute;inset:0}
+#card canvas.stockc{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#archSvg{position:absolute;inset:0;width:1080px;height:1920px;overflow:visible}
+#cardLight{position:absolute;inset:0;mix-blend-mode:soft-light;pointer-events:none}
+#cardSheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.pg{position:absolute;inset:0}
+#leaf{position:absolute;left:170px;top:660px;width:740px;height:860px}
+
+/* ═ the night ═ */
+#night{position:absolute;inset:0}
+.sky{position:absolute;inset:-60px 0 0;--p:0}
+.sky > i{position:absolute;inset:0}
+.sky-dusk{background:linear-gradient(180deg,#3d0b1b 0%,#6e1830 34%,#9c2f35 62%,#c9573a 82%,#e8924a 100%)}
+.sky-night{opacity:min(1,calc(var(--p)*1.7));
+  background:radial-gradient(90% 40% at 50% 100%,rgba(120,60,110,.35),transparent 70%),
+  linear-gradient(180deg,#04061a 0%,#0b1036 36%,#1d1b4a 66%,#3d2250 86%,#5f2a48 100%)}
+#stars,#stars2{position:absolute;left:-40px;right:-40px;top:0;height:70%}
+#stars i,#stars2 i{position:absolute;border-radius:50%;background:#fff7e6}
+#stars2 i.glint::before,#stars2 i.glint::after{content:'';position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,rgba(255,246,225,.9),transparent)}
+#stars2 i.glint::before{width:46px;height:1.4px;margin:-.7px 0 0 -23px}
+#stars2 i.glint::after{width:1.4px;height:46px;margin:-23px 0 0 -.7px;background:linear-gradient(180deg,transparent,rgba(255,246,225,.9),transparent)}
+#clouds{position:absolute;left:-300px;width:1680px;top:260px;height:700px;opacity:.8}
+.sky-moon{position:absolute;right:9%;width:120px;height:120px}
+.sky-moon::before{content:'';position:absolute;inset:-180%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,236,190,.26),rgba(255,236,190,.07) 34%,transparent 62%)}
+.sky-moon i{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 34%,#fffbea,#f6e4b4 46%,#dcc184 80%,#c9a865);
+  -webkit-mask:radial-gradient(circle at 74% 34%,transparent 47%,#000 48.5%)}
+.haze{position:absolute;left:0;right:0}
+.city{position:absolute;left:-90px;bottom:0;width:1260px;height:420px}
+.c-far path{fill:#2b1236}.c-mid path{fill:#1c0b26}
+.c-near{fill:#0c0410}
+.wins rect{fill:#ffc56a}.wins rect.cool{fill:#ffe6b0}
+.blights circle{fill:#ffd27a}
+.scrim{position:absolute;left:-120px;right:-120px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(6,3,16,.62),rgba(6,3,16,.34) 55%,transparent)}
 
 /* ═ schedule ═ */
-.thread{position:absolute;left:290px;width:3px;
-  background:linear-gradient(180deg,transparent,var(--gold-line) 6%,var(--gold-line) 94%,transparent)}
-.row{position:absolute;left:0;right:0;height:190px}
-.row .tm{position:absolute;right:calc(1080px - 244px);top:40px;white-space:nowrap;
-  font-family:'Cormorant SC',serif;font-weight:700;font-size:48px;letter-spacing:.04em;direction:ltr}
-.row .ln{position:absolute;left:258px;top:4px;width:68px;height:119px}
-.row.big .ln{left:246px;top:-6px;width:92px;height:161px}
-.row .pool{position:absolute;left:292px;top:64px;width:250px;height:250px;margin:-125px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,196,97,.32),rgba(255,170,80,.08) 45%,transparent 70%)}
-.row .ev{position:absolute;left:360px;right:40px;top:22px}
-.row .en{font-size:58px;font-weight:600;line-height:1.05;white-space:nowrap}
-.row .sdl{font-size:52px;line-height:1.3;color:var(--gold-p);text-align:left}
-.row.big .en{font-family:'Italianno',cursive;font-weight:400;font-size:150px;line-height:.8;margin-left:-.12em}
-.row.big .sdl{font-weight:600;font-size:64px}
-.ln-cap{fill:#c9a35e}.ln-metal{stroke:#c9a35e}
-.ln-rib{fill:none;stroke:#e3c27f;stroke-width:1}
-.ln-glass{fill:#2a0b18;stroke:#a8834a;stroke-width:.6}
+#schedCol{position:absolute;left:0;top:0;width:1080px;height:2600px}
+.chain{position:absolute;left:337px;width:6px;
+  background:repeating-linear-gradient(180deg,#b8913f 0 7px,#6b4d1c 7px 9px,#e3c27f 9px 12px,#6b4d1c 12px 14px)}
+.row{position:absolute;left:0;right:0;height:300px}
+.row .tm{position:absolute;right:calc(1080px - 286px);top:58px;white-space:nowrap;font-size:56px;letter-spacing:.03em;direction:ltr}
+.row .ln{position:absolute;left:290px;top:10px;width:100px;height:175px}
+.row.big .ln{left:270px;top:-6px;width:140px;height:245px}
+.row .halo{position:absolute;left:340px;top:105px;width:760px;height:760px;margin:-380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,140,.75),rgba(255,180,90,.3) 12%,rgba(255,150,60,.12) 34%,transparent 64%);mix-blend-mode:screen}
+.row .ev{position:absolute;left:430px;right:44px;top:40px}
+.row .en{font-size:64px;font-weight:600;line-height:1.02;white-space:normal}
+.row .sdl{font-size:58px;line-height:1.3;text-align:left;margin-top:6px}
+.row.big .en{font-family:'Italianno',cursive;font-weight:400;font-size:190px;line-height:.78;margin-left:-.1em}
+.row.big .sdl{font-weight:600;font-size:72px}
+.ln-cap{fill:url(#metal)}.ln-metal{stroke:#c9a35e}
+.ln-rib{fill:none;stroke:#e3c27f;stroke-width:.9}
+.ln-glass{fill:#1c0812;stroke:#a8834a;stroke-width:.6}
 .ln-lit{fill:url(#lanternGlass)}
 .ln-flame{fill:#fff6dc}
 
-#qr{width:300px;height:300px;margin:0 auto;padding:18px;background:#f7e3b5;border-radius:6px;
-  box-shadow:0 0 0 2px var(--gold-line),0 0 0 12px rgba(18,4,11,.55),0 0 0 14px var(--gold-hair)}
+#qr{width:330px;height:330px;margin:0 auto;padding:20px;background:#f7e3b5;border-radius:4px;position:relative;
+  box-shadow:0 0 0 3px #c9a35e,0 0 0 14px rgba(18,4,11,.7),0 0 0 16px rgba(201,163,94,.55),0 30px 60px rgba(0,0,0,.6)}
 #qr svg{display:block;width:100%;height:100%}
+
+.bokeh{position:absolute;inset:0;pointer-events:none}
+.bokeh{filter:blur(2.5px)}
+.bokeh i{position:absolute;border-radius:50%;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,196,120,.42) 0,rgba(255,190,110,.36) 56%,rgba(255,214,150,.46) 64%,rgba(255,190,110,0) 70%)}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.1;pointer-events:none}
+.vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 45%,transparent 55%,rgba(6,1,4,.6) 100%)}
+#leak{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0}
+#black{position:absolute;inset:0;background:#050103;pointer-events:none}
+#dof{position:absolute;left:0;right:0;top:0;height:1000px;pointer-events:none;
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  -webkit-mask:linear-gradient(180deg,#000 0%,#000 30%,transparent 100%)}
+#lamp{position:absolute;left:-160px;top:-180px;width:760px;height:760px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,190,100,.55),rgba(255,140,50,.18) 34%,transparent 66%)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- foil: the letters' own alpha, blurred, is the relief; a distant light makes the shine -->
+    <filter id="foil" x="-4%" y="-14%" width="108%" height="128%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="4" specularConstant="1.3" specularExponent="28" lighting-color="#fff2cc" result="s">
+        <feDistantLight id="fl1" azimuth="230" elevation="40"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feDiffuseLighting in="b" surfaceScale="3" diffuseConstant="1.15" lighting-color="#ffffff" result="d">
+        <feDistantLight id="fl2" azimuth="230" elevation="58"/></feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="lit"/>
+      <feComposite in="s2" in2="lit" operator="arithmetic" k2=".85" k3="1" result="g"/>
+      <feOffset in="SourceAlpha" dy="2.5" result="o"/><feGaussianBlur in="o" stdDeviation="2.2" result="ob"/>
+      <feFlood flood-color="#0a0106" flood-opacity=".75"/><feComposite in2="ob" operator="in" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="g"/></feMerge>
+    </filter>
+    <!-- a page leaves the card as if the foil lifted away in flakes -->
+    <filter id="dsv" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".011 .016" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -.3" result="na"/>
+      <feComponentTransfer in="na" result="m"><feFuncA id="dsvA" type="linear" slope="7" intercept="1"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+    <filter id="bloom" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+    <linearGradient id="gfoil" x1="0" y1="0" x2=".25" y2="1">
+      <stop offset="0" stop-color="#8a6424"/><stop offset=".18" stop-color="#f2d38f"/><stop offset=".3" stop-color="#fff1c8"/>
+      <stop offset=".46" stop-color="#b8883c"/><stop offset=".62" stop-color="#f0d496"/><stop offset=".78" stop-color="#a87a30"/><stop offset="1" stop-color="#f4dba0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6d4a16"/><stop offset=".35" stop-color="#e9c77d"/><stop offset=".5" stop-color="#fff1c8"/><stop offset=".7" stop-color="#b48539"/><stop offset="1" stop-color="#5a3d12"/>
+    </linearGradient>
+    <radialGradient id="lanternGlass" cx=".5" cy=".55" r=".6">
+      <stop offset="0" stop-color="#fff6d8"/><stop offset=".4" stop-color="#ffc461"/><stop offset="1" stop-color="#b8521a"/>
+    </radialGradient>
+    <radialGradient id="wax" cx="36%" cy="28%">
+      <stop offset="0%" stop-color="#fbeed0"/><stop offset="38%" stop-color="#d1aa5f"/><stop offset="78%" stop-color="#8a6524"/><stop offset="100%" stop-color="#5e4214"/>
+    </radialGradient>
+    <filter id="waxEmboss" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="3" specularConstant="1" specularExponent="18" lighting-color="#fff4d8" result="s">
+        <feDistantLight azimuth="225" elevation="42"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k2="1" k3=".8"/>
+    </filter>
+  </defs>
+</svg>
+
 <div id="stage">
-  <div class="sky" id="sky">
-    <i class="sky-dusk"></i><i class="sky-night"></i>
-    <div class="sky-stars" id="stars"></div>
-    <div class="sky-moon" id="moon"><i></i></div>
-    <i class="sky-haze"></i>
-    <svg class="sky-city" id="city" viewBox="0 0 1260 240" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <radialGradient id="lanternGlass" cx=".5" cy=".55" r=".6">
-          <stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#ffc461"/><stop offset="1" stop-color="#c0601c"/>
-        </radialGradient>
-        <radialGradient id="wax" cx="36%" cy="28%">
-          <stop offset="0%" stop-color="#f9ecc9"/><stop offset="42%" stop-color="#c9a35e"/><stop offset="100%" stop-color="#77571f"/>
-        </radialGradient>
-      </defs>
-      <g id="cityBack"></g><g id="cityFront"></g>
-    </svg>
-  </div>
 
-  <!-- ── opening: the names over the envelope — already standing in the first frame, because the
-       first frame is what a chat shows before the video is played ── -->
-  <div id="titles" style="position:relative;z-index:3">
-    <i class="scrim" style="top:150px;height:700px"></i>
-    <div class="col" id="tBis" style="top:190px;font-family:'Noto Naskh Arabic',serif;font-size:54px;color:var(--gold-p);direction:rtl">بسم الله الرحمٰن الرحيم</div>
-    <div class="col kick" id="tKick" style="top:322px;font-size:40px;letter-spacing:.3em;padding-left:.3em">Baarat &amp; Rukhsati</div>
-    <div class="col it fit" id="tNames" style="top:372px;font-size:176px"><span class="gf" data-k="couple"></span></div>
-    <div class="col sd" id="tSd" style="top:568px;font-size:70px;color:var(--gold-p)" data-k="coupleSd"></div>
-    <div class="col sc" id="tVen" style="top:700px;font-size:38px;letter-spacing:.2em;color:var(--gold-p);padding-left:.2em">Nerunkot Hall · Hyderabad</div>
-  </div>
+  <!-- ══ the night over Hyderabad (behind everything; seen through the arch, then on its own) ══ -->
+  <div id="night">
+    <div class="sky" id="sky">
+      <i class="sky-dusk"></i><i class="sky-night"></i>
+      <div id="stars"></div><div id="stars2"></div>
+      <canvas id="clouds" width="640" height="450"></canvas>
+      <div class="sky-moon" id="moon"><i></i></div>
+    </div>
+    <i class="haze" style="bottom:300px;height:360px;background:linear-gradient(180deg,transparent,rgba(120,70,120,.22) 60%,transparent)"></i>
+    <svg class="city" id="cityFar" viewBox="0 0 1260 252" preserveAspectRatio="xMidYMax slice" style="bottom:120px;opacity:.9"></svg>
+    <i class="haze" style="bottom:60px;height:300px;background:linear-gradient(180deg,transparent,rgba(90,40,90,.28) 70%,transparent)"></i>
+    <i class="haze" id="cityHaze" style="bottom:0;height:520px;background:linear-gradient(180deg,transparent,rgba(255,150,80,.10) 55%,rgba(255,140,70,.18))"></i>
+    <svg class="city" id="cityMid" viewBox="0 0 1260 252" preserveAspectRatio="xMidYMax slice" style="bottom:50px"></svg>
+    <svg class="city" id="city" viewBox="0 0 1260 252" preserveAspectRatio="xMidYMax slice"></svg>
+    <div class="bokeh" id="bokehNight"></div>
 
-  <div class="ep face" id="eFace"><i class="ajrak"></i></div>
-  <div class="ep" id="eFlapBack"><div class="flap-in back"><i class="ajrak"></i></div></div>
-
-  <div id="page">
-    <div class="ground"><i class="ajrak"></i></div>
-    <div class="frame"></div>
-    <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-
-    <!-- the hosts -->
-    <div class="ps" id="pHosts">
-      <div class="col" style="top:440px"><img src="../../src/assets/orn-star.webp" style="width:100px"></div>
-      <div class="col" style="top:566px;font-family:'Noto Naskh Arabic',serif;font-size:62px;color:var(--gold-p);direction:rtl">بسم الله الرحمٰن الرحيم</div>
-      <div class="col sc fit" style="top:760px;font-size:70px;letter-spacing:.07em;color:var(--gold-l)" data-k="hosts1"></div>
-      <div class="col sc" style="top:846px;font-size:70px;letter-spacing:.07em;color:var(--gold-l)" data-k="hosts2"></div>
-      <div class="col fit" style="top:952px;font-family:'Cormorant SC',serif;font-weight:700;font-size:118px;letter-spacing:.3em;padding-left:.3em"><span class="gf" data-k="family"></span></div>
-      <div class="col em" style="top:1124px;font-size:66px">invite you to the</div>
-      <div class="col sd fit" style="top:1236px;font-size:58px;color:var(--gold-p);opacity:.92" data-k="hostsSd"></div>
+    <!-- the verse -->
+    <div id="verse" class="L">
+      <i class="scrim" id="vScrim" style="top:180px;height:1300px"></i>
+      <div class="col fit" id="v0" style="top:300px;font-size:42px;letter-spacing:.24em;padding-left:.24em"><span class="sc foil lt">In the words of the Qur'an</span></div>
+      <div class="col wrap ar glow" id="v1" style="top:400px;left:70px;right:70px;font-size:74px;line-height:1.8;color:var(--gold-p)" data-k="arabic"></div>
+      <div class="col wrap em glow" id="v2" style="top:880px;left:84px;right:84px;font-size:58px;line-height:1.26;color:var(--ivory)">“And of His signs is that He created for you mates from among yourselves, that you may find tranquility in them — and He placed between you love and mercy.”</div>
+      <div class="col" id="v3" style="top:1300px;font-size:40px;letter-spacing:.2em;padding-left:.2em"><span class="sc foil lt">Surah Ar-Rum · 30 : 21</span></div>
     </div>
 
-    <!-- the evening's name -->
-    <div class="ps" id="pTitle">
-      <div class="col it fit" style="top:520px;font-size:330px"><span class="gf">Baarat</span></div>
-      <div class="col it fit" style="top:830px;font-size:270px"><span class="gf">&amp; Rukhsati</span></div>
-      <div class="col" style="top:1160px"><img src="../../src/assets/orn-band.webp" style="width:600px;opacity:.9"></div>
-      <div class="col sd" style="top:1250px;font-size:96px;font-weight:600;color:var(--gold-p)">بارات ۽ رخصتي</div>
+    <!-- the evening, on a pan down the lanterns' chain -->
+    <div id="sched" class="L">
+      <div id="schedCol">
+        <i class="scrim" style="top:80px;height:600px"></i>
+        <div class="col fit" id="sKick" style="top:150px;font-size:42px;letter-spacing:.24em;padding-left:.24em"><span class="sc foil lt">Sunday, 27 December 2026</span></div>
+        <div class="col it fit" id="sTitle" style="top:200px;font-size:230px"><span class="foil">The Evening</span></div>
+        <div class="col sd glow" id="sSd" style="top:440px;font-size:76px;color:var(--gold-p)">ڏينهن جي ترتيب</div>
+        <div class="chain" id="chain" style="top:560px;height:1640px"></div>
+        <div id="rows"></div>
+      </div>
     </div>
 
-    <!-- the couple -->
-    <div class="ps" id="pCouple">
-      <div class="col" style="top:480px;font-family:'Cormorant SC',serif;font-weight:700;font-size:140px;letter-spacing:.14em;padding-left:.14em"><span class="gf" data-k="first"></span></div>
-      <div class="col em" style="top:664px;font-size:64px" data-k="firstSub"></div>
-      <div class="col it" style="top:760px;font-size:200px"><span class="gf">&amp;</span></div>
-      <div class="col" style="top:950px;font-family:'Cormorant SC',serif;font-weight:700;font-size:140px;letter-spacing:.14em;padding-left:.14em"><span class="gf" data-k="second"></span></div>
-      <div class="col em fit" style="top:1134px;font-size:60px" data-k="secondSub"></div>
-      <div class="col sd" style="top:1262px;font-size:84px;color:var(--gold-p)" data-k="coupleSd"></div>
-    </div>
-
-    <!-- the date, under gold until it is scratched free -->
-    <div class="ps" id="pDate">
-      <div class="col kick" style="top:520px;font-size:46px;letter-spacing:.34em;padding-left:.34em">Save the date</div>
-      <div class="col sc" style="top:700px;font-size:62px;letter-spacing:.36em;color:var(--gold-p);padding-left:.36em;font-weight:700">Sunday</div>
-      <div class="col" style="top:740px;font-size:380px;font-weight:600;line-height:1.1"><span class="gf">27</span></div>
-      <div class="col sc" style="top:1150px;font-size:86px;letter-spacing:.16em;color:var(--gold-l);padding-left:.16em;font-weight:700">December 2026</div>
-      <div class="col sd" style="top:1236px;font-size:66px;color:var(--gold-p)">آچر، 27 ڊسمبر 2026</div>
-      <canvas id="leaf"></canvas>
-      <div class="col em" id="dSeat" style="top:1400px;font-size:56px">Kindly be seated by 7:00 PM</div>
-    </div>
-    <i class="sheen" id="sheen"></i>
-  </div>
-
-  <div class="ep" id="ePocket"><div class="pocket-in"><i class="ajrak"></i></div><div class="rule"></div></div>
-  <div class="ep" id="eFlap"><div class="flap-in"><i class="ajrak"></i></div></div>
-  <div class="ep" id="eSeal" style="pointer-events:none">
-    <div class="seal" id="seal">
-      <svg viewBox="0 0 100 100">
-        <path fill="url(#wax)" d="M50 11c9-3 15 5 21 7s14-1 17 7-3 14-2 21 8 13 3 20-13 5-19 11-6 13-15 15-12-7-20-8-14 3-19-4 0-13-2-21-8-13-5-20 12-8 17-13 6-14 15-15 6 1 9 0Z"/>
-        <path d="M50 21a29 29 0 1 0 .1 0Z" fill="none" stroke="#5a3f16" stroke-width=".7" opacity=".5"/>
-        <path d="M50 24l2.6 6.1L59 32.6l-6.4 2.5L50 41l-2.6-5.9L41 32.6l6.4-2.5z" fill="#4a3411" opacity=".42"/>
-        <text x="50" y="62" text-anchor="middle" font-family="Cormorant SC,serif" font-size="21" font-weight="700" letter-spacing="1.5" fill="#46300f" opacity=".9" data-k="mono"></text>
-      </svg>
+    <!-- farewell -->
+    <div id="close" class="L">
+      <i class="scrim" id="cScrim" style="top:80px;height:1500px"></i>
+      <div class="col it fit" id="c0" style="top:150px;font-size:170px"><span class="foil">With love and prayers</span></div>
+      <div class="col sd glow" id="c1" style="top:330px;font-size:84px;color:var(--gold-p)">دعائن سان</div>
+      <div class="col" id="c2" style="top:470px"><img src="../../src/assets/orn-band.webp" style="width:660px"></div>
+      <div class="col" id="c3" style="top:530px;font-size:88px;letter-spacing:.14em;padding-left:.14em"><span class="sc foil">Nerunkot Hall</span></div>
+      <div class="col em glow" id="c4" style="top:640px;font-size:58px">Qasimabad · Hyderabad</div>
+      <div class="col sd glow" id="c5" style="top:712px;font-size:58px;color:var(--gold-p)">نيرون ڪوٽ هال، قاسم آباد، حيدرآباد</div>
+      <div class="col fit" id="c6" style="top:830px;font-size:48px;letter-spacing:.12em;padding-left:.12em"><span class="sc foil lt">Sunday · 27 December 2026 · 7 PM</span></div>
+      <div class="col" id="c7" style="top:950px">
+        <div style="font-size:44px;letter-spacing:.34em;padding-left:.34em;margin-bottom:40px"><span class="sc foil lt">RSVP</span></div>
+        <div id="qr"></div>
+        <div class="fit glow" style="margin-top:44px;font-size:46px;color:var(--gold-p)" data-k="url"></div>
+      </div>
     </div>
   </div>
 
-  <!-- ── the verse, the one the site carries on its own page ── -->
-  <div id="verse">
-    <i class="scrim" id="vScrim" style="top:240px;height:1120px"></i>
-    <div class="col kick" id="v0" style="top:330px;font-size:40px;letter-spacing:.26em;padding-left:.26em">In the words of the Qur'an</div>
-    <div class="col wrap" id="v1" style="top:420px;left:80px;right:80px;font-family:'Noto Naskh Arabic',serif;font-size:66px;line-height:1.85;color:var(--gold-p);direction:rtl" data-k="arabic"></div>
-    <div class="col wrap em" id="v2" style="top:860px;left:90px;right:90px;font-size:54px;line-height:1.28;color:var(--chalk)">“And of His signs is that He created for you mates from among yourselves, that you may find tranquility in them — and He placed between you love and mercy.”</div>
-    <div class="col sc" id="v3" style="top:1250px;font-size:38px;letter-spacing:.2em;color:var(--gold-l);padding-left:.2em">Surah Ar-Rum · 30 : 21</div>
-  </div>
+  <!-- ══ the table and the card, in 3D ══ -->
+  <div id="view">
+      <div id="table">
+        <div id="cloth"></div>
+        <div id="clothLight"></div>
+        <div id="cardShadow"></div>
+        <div class="env" id="env">
+          <div id="envShadow"></div>
+          <div id="liner"></div>
+          <div id="pocket"></div>
+          <div id="flap">
+            <div id="flapFront"></div>
+            <div id="flapBack"></div>
+          </div>
+        </div>
+      </div>
 
-  <!-- ── the evening, hour by hour ── -->
-  <div id="sched">
-    <div class="col kick" id="sKick" style="top:150px;font-size:40px;letter-spacing:.22em;padding-left:.22em">Sunday, 27 December 2026</div>
-    <div class="col it" id="sTitle" style="top:200px;font-size:190px"><span class="gf">The Evening</span></div>
-    <div class="col sd" id="sSd" style="top:400px;font-size:66px;color:var(--gold-p)">ڏينهن جي ترتيب</div>
-    <div class="thread" id="thread" style="top:560px;height:920px"></div>
-    <div id="rows"></div>
-  </div>
+      <div id="card">
+        <div class="stock" id="stockOut"></div>
+        <div class="stock" id="stockIn"></div>
+        <svg id="archSvg" viewBox="0 0 1080 1920"></svg>
 
-  <!-- ── farewell ── -->
-  <div id="close">
-    <i class="scrim" style="top:120px;height:1460px"></i>
-    <div class="col it" id="c0" style="top:150px;font-size:150px"><span class="gf">With love and prayers</span></div>
-    <div class="col sd" id="c1" style="top:310px;font-size:76px;color:var(--gold-p)">دعائن سان</div>
-    <div class="col" id="c2" style="top:440px"><img src="../../src/assets/orn-band.webp" style="width:640px;opacity:.95"></div>
-    <div class="col sc" id="c3" style="top:500px;font-size:74px;letter-spacing:.14em;color:var(--chalk);font-weight:700;padding-left:.14em">Nerunkot Hall</div>
-    <div class="col em" id="c4" style="top:590px;font-size:52px">Qasimabad · Hyderabad</div>
-    <div class="col sd" id="c5" style="top:654px;font-size:54px;color:var(--gold-p);opacity:.9">نيرون ڪوٽ هال، قاسم آباد، حيدرآباد</div>
-    <div class="col sc" id="c6" style="top:772px;font-size:46px;letter-spacing:.14em;color:var(--gold-l);font-weight:700;padding-left:.14em">Sunday · 27 December 2026 · 7 PM</div>
-    <div class="col" id="c7" style="top:880px">
-      <div class="kick" style="font-size:40px;letter-spacing:.3em;padding-left:.3em;margin-bottom:34px">RSVP</div>
-      <div id="qr"></div>
-      <div class="fit" style="margin-top:38px;font-size:44px;color:var(--gold-p)" data-k="url"></div>
-    </div>
-  </div>
+        <!-- the hosts: printed on the card as it comes out of the envelope -->
+        <div class="pg" id="pHosts">
+          <div class="col" style="top:650px"><img src="../../src/assets/orn-star.webp" style="width:104px;filter:url(#foil)"></div>
+          <div class="col ar" style="top:770px;font-size:68px"><span class="foil">بسم الله الرحمٰن الرحيم</span></div>
+          <div class="col sc fit" style="top:950px;font-size:62px;letter-spacing:.06em;padding-left:.06em;left:160px;right:160px"><span class="foil" data-k="hosts1"></span></div>
+          <div class="col sc" style="top:1034px;font-size:62px;letter-spacing:.06em;padding-left:.06em"><span class="foil" data-k="hosts2"></span></div>
+          <div class="col sc fit" style="top:1130px;font-size:150px;letter-spacing:.28em;padding-left:.28em;left:150px;right:150px"><span class="foil" data-k="family"></span></div>
+          <div class="col em ink" style="top:1340px;font-size:70px">invite you to the</div>
+          <div class="col sd fit ink-g" style="top:1450px;font-size:58px;left:150px;right:150px" data-k="hostsSd"></div>
+        </div>
 
-  <i class="grain"></i>
+        <!-- the evening's name -->
+        <div class="pg" id="pTitle">
+          <div class="col it" id="tB" style="top:600px;font-size:330px"><span class="foil">Baarat</span></div>
+          <div class="col it" id="tA" style="top:890px;font-size:190px"><span class="foil">&amp;</span></div>
+          <div class="col it fit" id="tR" style="top:1050px;font-size:290px;left:130px;right:130px"><span class="foil">Rukhsati</span></div>
+          <div class="col sd ink-g" id="tS" style="top:1430px;font-size:104px;font-weight:600">بارات ۽ رخصتي</div>
+        </div>
+
+        <!-- the couple -->
+        <div class="pg" id="pCouple">
+          <div class="col sc fit" id="k0" style="top:640px;font-size:132px;letter-spacing:.12em;padding-left:.12em;left:140px;right:140px"><span class="foil" data-k="first"></span></div>
+          <div class="col em ink" id="k1" style="top:820px;font-size:70px" data-k="firstSub"></div>
+          <div class="col it" id="k2" style="top:900px;font-size:240px"><span class="foil">&amp;</span></div>
+          <div class="col sc fit" id="k3" style="top:1140px;font-size:132px;letter-spacing:.12em;padding-left:.12em;left:140px;right:140px"><span class="foil" data-k="second"></span></div>
+          <div class="col em ink fit" id="k4" style="top:1320px;font-size:62px;left:140px;right:140px" data-k="secondSub"></div>
+          <div class="col sd ink-g" id="k5" style="top:1440px;font-size:92px" data-k="coupleSd"></div>
+        </div>
+
+        <!-- the date, under a leaf of gold until it is scratched away -->
+        <div class="pg" id="pDate">
+          <div class="col" style="top:560px;font-size:48px;letter-spacing:.34em;padding-left:.34em"><span class="sc foil">Save the date</span></div>
+          <div id="dateGlow" style="position:absolute;left:190px;top:700px;width:700px;height:700px;border-radius:50%;opacity:0;
+            background:radial-gradient(circle,rgba(255,214,140,.38),rgba(255,180,90,.1) 40%,transparent 68%);mix-blend-mode:screen"></div>
+          <div class="col sc" style="top:700px;font-size:64px;letter-spacing:.38em;padding-left:.38em"><span class="ink-g">Sunday</span></div>
+          <div class="col" style="top:750px;font-size:430px;font-weight:600;line-height:1.1"><span class="foil">27</span></div>
+          <div class="col sc" style="top:1220px;font-size:104px;letter-spacing:.14em;padding-left:.14em"><span class="foil">December</span></div>
+          <div class="col sc" style="top:1332px;font-size:84px;letter-spacing:.3em;padding-left:.3em"><span class="foil">2026</span></div>
+          <canvas id="leaf"></canvas>
+          <div class="col em ink" id="dSeat" style="top:1580px;font-size:60px">Kindly be seated by 7:00 PM</div>
+        </div>
+
+        <div id="cardLight"></div>
+        <div id="cardSheen"></div>
+      </div>
+  </div>
+  <div id="dof"></div>
+  <div id="lamp"></div>
+
+  <canvas id="grain" width="540" height="960"></canvas>
   <i class="vig"></i>
-  <i class="black" id="black"></i>
+  <i id="leak"></i>
+  <i id="black"></i>
 </div>
 
 <script>
@@ -314,15 +360,212 @@ window.SIDE = SIDE;
 // make-video.mjs hands in the QR for this side's page
 window.setQR = (svg) => { document.getElementById("qr").innerHTML = svg; };
 
-// ── the skyline and stars: a port of src/components/Sky.jsx, same seeds, a little wider so the
-//    two layers have room to slide ──
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
 const rng = (seed) => () => {
   seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
-const W = 1260, H = 240;
+const svgURL = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+
+// ── value noise, for the paper, the cloth's weave, the clouds and the leaf ──
+function noiseField(seed, w, h, cell) {
+  const r = rng(seed), gw = Math.ceil(w / cell) + 3, gh = Math.ceil(h / cell) + 3, g = new Float32Array(gw * gh);
+  for (let i = 0; i < g.length; i++) g[i] = r();
+  return (x, y) => {
+    const fx = Math.max(0, x) / cell, fy = Math.max(0, y) / cell, ix = fx | 0, iy = fy | 0, u = fx - ix, v = fy - iy;
+    const su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v), o = iy * gw + ix;
+    const a = g[o], b = g[o + 1], c = g[o + gw], d = g[o + gw + 1];
+    return a + (b - a) * su + (c - a) * sv + (a - b - c + d) * su * sv;
+  };
+}
+function fbm(seed, w, h, cell, oct) {
+  const fs = []; for (let o = 0; o < oct; o++) fs.push(noiseField(seed + o * 101, w, h, Math.max(2, cell / (1 << o))));
+  return (x, y) => { let s = 0, a = .5, n = 0; for (const f of fs) { s += f(x, y) * a; n += a; a *= .5; } return s / n; };
+}
+function tile(w, h, paint) { const c = document.createElement("canvas"); c.width = w; c.height = h; paint(c.getContext("2d"), c); return c; }
+
+// ── the cloth: a Sindhi ajrak — indigo ground, madder rosettes, white resist dots ──
+const AJRAK = (() => {
+  const petal = (a, d, fill) => `<path transform="rotate(${a})" d="${d}" fill="${fill}" stroke="#efe6d2" stroke-width=".9"/>`;
+  const P8 = [0, 45, 90, 135, 180, 225, 270, 315], P4 = [0, 90, 180, 270];
+  const dots = (r, n, rad) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return `<circle cx="${(Math.cos(a) * r).toFixed(2)}" cy="${(Math.sin(a) * r).toFixed(2)}" r="${rad}"/>`; }).join("");
+  const small = (x, y) => `<g transform="translate(${x} ${y})"><circle r="17" fill="#070b1f"/>${P4.map((a) => petal(a + 45, "M0 -3C6 -8 6 -14 0 -17C-6 -14 -6 -8 0 -3Z", "#9d1b24")).join("")}<circle r="3.2" fill="#efe6d2"/></g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <rect width="180" height="180" fill="#15235a"/>
+  <path d="M90 0L180 90L90 180L0 90Z" fill="none" stroke="#070b1f" stroke-width="8"/>
+  <path d="M90 6L174 90L90 174L6 90Z" fill="none" stroke="#efe6d2" stroke-width="1.6" stroke-dasharray=".1 6" stroke-linecap="round"/>
+  <g transform="translate(90 90)">
+    <circle r="40" fill="#070b1f"/>
+    <g fill="#efe6d2">${dots(44, 22, 1.5)}</g>
+    ${P8.map((a) => petal(a, "M0 -7C10 -16 10 -29 0 -36C-10 -29 -10 -16 0 -7Z", "#9d1b24")).join("")}
+    ${P8.map((a) => petal(a + 22.5, "M0 -9C4 -14 4 -19 0 -22C-4 -19 -4 -14 0 -9Z", "#15235a")).join("")}
+    <circle r="8" fill="#9d1b24" stroke="#efe6d2" stroke-width="1.1"/><circle r="2.6" fill="#efe6d2"/>
+  </g>
+  ${small(0, 0)}${small(180, 0)}${small(0, 180)}${small(180, 180)}
+  <g fill="#efe6d2">${[[90, 0], [0, 90], [180, 90], [90, 180]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4"/>`).join("")}</g>
+</svg>`;
+})();
+const WEAVE = tile(256, 256, (g) => {
+  const n = noiseField(5, 256, 256, 32), im = g.createImageData(256, 256), r = rng(9);
+  for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) {
+    const warp = (x % 4 < 2) ^ (y % 4 < 2) ? 1 : 0;
+    const v = 200 + warp * 30 + n(x, y) * 22 + r() * 16;
+    const i = (y * 256 + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = Math.min(255, v); im.data[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+}).toDataURL();
+const PAPER = tile(320, 320, (g) => {
+  const n = fbm(3, 320, 320, 80, 4), im = g.createImageData(320, 320), r = rng(4);
+  for (let y = 0; y < 320; y++) for (let x = 0; x < 320; x++) {
+    const v = 222 + n(x, y) * 30 + r() * 10;
+    const i = (y * 320 + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = Math.min(255, v); im.data[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  g.globalAlpha = .06; g.strokeStyle = "#fff";
+  for (let k = 0; k < 160; k++) { const x = r() * 320, y = r() * 320, a = r() * 6.3, l = 6 + r() * 18; g.lineWidth = .6; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .5 + 3, y + Math.sin(a) * l * .5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+}).toDataURL();
+// the site's kakar jaal, for the envelope's liner and the card's watermark
+const JAAL = (stroke, w = ".85") => `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72"><g fill="none" stroke="${stroke}" stroke-width="${w}"><path d="M0 0h72M0 72h72M0 0v72M72 0v72" opacity=".7"/><circle cx="0" cy="0" r="11"/><circle cx="0" cy="0" r="5.5"/><circle cx="72" cy="0" r="11"/><circle cx="72" cy="0" r="5.5"/><circle cx="0" cy="72" r="11"/><circle cx="0" cy="72" r="5.5"/><circle cx="72" cy="72" r="11"/><circle cx="72" cy="72" r="5.5"/><path d="M36 24c5 6 5 11 0 17-5-6-5-11 0-17z"/><path d="M24 36c6-5 11-5 17 0-6 5-11 5-17 0z"/><circle cx="36" cy="36" r="3.4"/></g><g fill="${stroke}"><circle cx="36" cy="36" r="1.5"/><circle cx="36" cy="0" r="1.1"/><circle cx="0" cy="36" r="1.1"/><circle cx="72" cy="36" r="1.1"/><circle cx="36" cy="72" r="1.1"/></g></svg>`;
+
+(function dressTable() {
+  const cloth = $("cloth");
+  cloth.style.background = `url(${WEAVE}) 0 0/256px, ${svgURL(AJRAK)} 0 0/210px`;
+  cloth.style.backgroundBlendMode = "multiply";
+  // lamplight pooled on the envelope, the cloth falling into shadow, and a few soft folds
+  $("clothLight").style.background = [
+    "radial-gradient(34% 26% at 44% 46%,rgba(255,196,120,.26),rgba(255,170,90,.08) 60%,transparent)",
+    "linear-gradient(118deg,transparent 30%,rgba(0,0,10,.28) 36%,transparent 42%,transparent 58%,rgba(255,220,180,.06) 61%,rgba(0,0,10,.3) 66%,transparent 72%)",
+    "radial-gradient(58% 44% at 46% 47%,transparent 38%,rgba(2,2,10,.86) 100%)",
+  ].join(",");
+  // the envelope: liner of gold jaal on wine, the pocket and the flap in crimson laid paper
+  $("liner").style.background = `${svgURL(JAAL("#e2bf74", "1"))} 0 0/58px, linear-gradient(170deg,#5a0f21,#3a0814)`;
+  const paper = (base) => `url(${PAPER}) 0 0/320px, ${base}`;
+  const pocket = $("pocket");
+  pocket.style.background = paper("linear-gradient(160deg,#9a2440,#7a1a31 55%,#5e1226)");
+  pocket.style.backgroundBlendMode = "multiply";
+  pocket.innerHTML = `
+    <svg viewBox="0 0 680 1120" style="position:absolute;inset:0;width:100%;height:100%">
+      <path d="M0 0L300 640L0 1120Z" fill="rgba(0,0,0,.14)"/><path d="M680 0L380 640L680 1120Z" fill="rgba(0,0,0,.1)"/>
+      <path d="M0 1120L340 560L680 1120Z" fill="rgba(255,220,200,.05)"/>
+      <path d="M0 1120L340 560L680 1120" fill="none" stroke="rgba(25,3,10,.55)" stroke-width="3"/>
+      <path d="M0 1122L340 562L680 1122" fill="none" stroke="rgba(255,210,190,.16)" stroke-width="1.5" transform="translate(0 4)"/>
+      <path d="M0 0L300 640L0 1120M680 0L380 640L680 1120" fill="none" stroke="rgba(25,3,10,.35)" stroke-width="2"/>
+      <rect x="18" y="18" width="644" height="1084" fill="none" stroke="url(#gfoil)" stroke-width="2.4" filter="url(#foil)"/>
+      <rect x="28" y="28" width="624" height="1064" fill="none" stroke="rgba(226,191,116,.45)" stroke-width="1"/>
+    </svg>
+    <div class="col" style="left:40px;right:40px;top:700px;font-size:27px;letter-spacing:.36em;padding-left:.36em"><span class="sc foil">Baarat &amp; Rukhsati</span></div>
+    <div class="col it fit" style="left:40px;right:40px;top:740px;font-size:140px"><span class="foil">${TEXT.couple.replace("&", "&amp;")}</span></div>
+    <div class="col sd" style="left:40px;right:40px;top:880px;font-size:50px;color:#f0d9a6;text-shadow:0 -1px 0 rgba(20,2,8,.6)">${TEXT.coupleSd}</div>`;
+  const tri = `<svg viewBox="0 0 680 493" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+      <path d="M22 14L340 470L658 14" fill="none" stroke="url(#gfoil)" stroke-width="2.4" filter="url(#foil)"/>
+      <path d="M38 20L340 452L642 20" fill="none" stroke="rgba(226,191,116,.4)" stroke-width="1"/></svg>`;
+  const ff = $("flapFront");
+  ff.style.background = paper("linear-gradient(175deg,#a8294a,#86203a 60%,#6e1830)");
+  ff.style.backgroundBlendMode = "multiply";
+  ff.innerHTML = tri + `<i id="flapShade" style="position:absolute;inset:0;background:#000;opacity:0"></i>`;
+  const fb = $("flapBack");
+  fb.style.background = `${svgURL(JAAL("#e2bf74", "1"))} 0 0/58px, linear-gradient(10deg,#4a0c1b,#2e0610)`;
+  fb.innerHTML = `<i id="flapBackShade" style="position:absolute;inset:0;background:#000;opacity:.3"></i>`;
+  // the wax seal sits on the flap's point and goes with it
+  const seal = document.createElement("div"); seal.className = "seal"; seal.id = "seal";
+  seal.innerHTML = `<svg viewBox="0 0 100 100">
+    <ellipse cx="53" cy="56" rx="45" ry="43" fill="rgba(8,1,4,.55)" filter="url(#bloom)"/>
+    <path fill="url(#wax)" d="M50 6c10-3 15 4 22 6s15 0 18 8-2 14 0 21 9 13 4 21-13 6-19 12-6 14-16 16-13-6-21-7-15 4-20-4 0-13-2-21-9-13-6-21 12-9 17-14 7-15 17-17Z"/>
+    <circle cx="50" cy="51" r="30" fill="none" stroke="#6b4b18" stroke-width="1.6" opacity=".55"/>
+    <circle cx="50" cy="51" r="27" fill="none" stroke="#fff1c8" stroke-width=".6" opacity=".35"/>
+    <g filter="url(#waxEmboss)">
+      <path d="M50 26l2.4 5.6L58 33l-5.6 2.2L50 41l-2.4-5.8L42 33l5.6-1.4z" fill="#a17a33"/>
+      <text x="50" y="64" text-anchor="middle" font-family="Cormorant SC,serif" font-size="21" font-weight="700" letter-spacing="1" fill="#a17a33">${TEXT.mono.replace("&", "&amp;")}</text>
+    </g></svg>`;
+  seal.style.backfaceVisibility = "hidden";
+  $("flap").appendChild(seal);
+})();
+
+// ── the card ──
+const AR = { x0: 132, x1: 948, spring: 760, apex: 330, bottom: 1846 };
+function archCurve(x0, x1, spring, apex) {
+  // a pointed Mughal arch: each half a cubic from the springing to the apex
+  const cx = (x0 + x1) / 2, w = cx - x0, h = spring - apex;
+  const L = [[x0, spring], [x0, spring - .62 * h], [cx - .34 * w, apex + .1 * h], [cx, apex]];
+  const R = [[x1, spring], [x1, spring - .62 * h], [cx + .34 * w, apex + .1 * h], [cx, apex]];
+  const at = (c, u) => { const m = 1 - u; return [0, 1].map((k) => m * m * m * c[0][k] + 3 * m * m * u * c[1][k] + 3 * m * u * u * c[2][k] + u * u * u * c[3][k]); };
+  return { L, R, at };
+}
+function archPath({ x0, x1, spring, apex, bottom }, lobes, close) {
+  const { L, R, at } = archCurve(x0, x1, spring, apex);
+  let d = `M${x0} ${bottom}L${x0} ${spring}`;
+  if (!lobes) {
+    d += `C${L[1]} ${L[2]} ${L[3]}C${R[2]} ${R[1]} ${R[0]}`;
+  } else {
+    const pts = (c) => Array.from({ length: lobes + 1 }, (_, i) => at(c, i / lobes));
+    const lp = pts(L), rp = pts(R).reverse();
+    const lobe = (a, b, sw) => { const r = Math.hypot(b[0] - a[0], b[1] - a[1]) * .56; return `A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${sw} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`; };
+    for (let i = 1; i < lp.length; i++) d += lobe(lp[i - 1], lp[i], 1);
+    for (let i = 1; i < rp.length; i++) d += lobe(rp[i - 1], rp[i], 1);
+  }
+  d += `L${x1} ${bottom}`;
+  if (close) d += "Z";
+  return d;
+}
+const ARCH_IN = archPath(AR, 6, true);
+const off = (o) => ({ x0: AR.x0 - o, x1: AR.x1 + o, spring: AR.spring - o * .4, apex: AR.apex - o * 1.1, bottom: AR.bottom + Math.min(o, 0) });
+
+(function buildCard() {
+  // card stock: a deep madder with a soft mottle, fibres, and the kakar jaal pressed into it
+  const W = 1080, H = 1920;
+  const stock = tile(W, H, (g) => {
+    const n = fbm(11, W, H, 260, 4), fine = rng(12), im = g.createImageData(W, H), d = im.data;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const dx = (x - W * .5) / W, dy = (y - H * .44) / H, r = Math.sqrt(dx * dx * 1.6 + dy * dy);
+      const lit = Math.max(0, 1 - r * 1.55), m = .86 + n(x, y) * .26, e = (fine() - .5) * 7;
+      const i = (y * W + x) * 4;
+      d[i] = (40 + 62 * lit) * m + e; d[i + 1] = (7 + 12 * lit) * m + e * .4; d[i + 2] = (16 + 22 * lit) * m + e * .5; d[i + 3] = 255;
+    }
+    g.putImageData(im, 0, 0);
+    const fr = rng(13); g.lineCap = "round";
+    for (let k = 0; k < 2600; k++) {
+      const x = fr() * W, y = fr() * H, a = fr() * 6.3, l = 8 + fr() * 26;
+      g.strokeStyle = fr() < .5 ? "rgba(255,210,200,.05)" : "rgba(10,0,4,.08)"; g.lineWidth = .7;
+      g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .5 + 4, y + Math.sin(a) * l * .5 - 3, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+    }
+  });
+  const mkJaal = (c) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.src = `data:image/svg+xml,${encodeURIComponent(JAAL(c, "1.1"))}`; });
+  window.cardReady = Promise.all([mkJaal("#120108"), mkJaal("#ffd9c8")]).then(([dk, lt]) => {
+    const g = stock.getContext("2d");
+    g.save(); g.scale(1.6, 1.6);
+    g.globalAlpha = .42; g.fillStyle = g.createPattern(dk, "repeat"); g.translate(0, -1); g.fillRect(0, 0, W, H);
+    g.globalAlpha = .07; g.fillStyle = g.createPattern(lt, "repeat"); g.translate(0, 1.4); g.fillRect(0, 0, W, H);
+    g.restore();
+    for (const id of ["stockOut", "stockIn"]) { const c = document.createElement("canvas"); c.className = "stockc"; c.width = W; c.height = H; c.getContext("2d").drawImage(stock, 0, 0); $(id).prepend(c); }
+  });
+  $("stockOut").style.clipPath = `path(evenodd,'M0 0H1080V1920H0Z ${ARCH_IN}')`;
+  $("stockIn").style.clipPath = `path('${ARCH_IN}')`;
+  $("stockOut").innerHTML = `<i style="position:absolute;inset:0;background:rgba(10,0,5,.26)"></i>`;
+
+  // the frame, the spandrels and the arch, all in foil
+  const s = $("archSvg");
+  const defs = el("defs", {}, s);
+  const cp = el("clipPath", { id: "spandrel" }, defs);
+  el("path", { d: `M0 0H1080V1920H0Z ${archPath(off(22), 0, true)}`, "clip-rule": "evenodd" }, cp);
+  const g = el("g", { "clip-path": "url(#spandrel)" }, s);
+  el("image", { href: "../../src/assets/orn-corner.webp", x: 40, y: 40, width: 520, height: 520, opacity: .95 }, g);
+  el("image", { href: "../../src/assets/orn-corner.webp", x: -1040, y: 40, width: 520, height: 520, opacity: .95, transform: "scale(-1 1)" }, g);
+  el("image", { href: "../../src/assets/orn-star.webp", x: 498, y: 150, width: 84, height: 84 }, s);
+  const foil = el("g", { filter: "url(#foil)", fill: "none", stroke: "url(#gfoil)" }, s);
+  el("rect", { x: 30, y: 30, width: 1020, height: 1860, "stroke-width": 3 }, foil);
+  el("rect", { x: 44, y: 44, width: 992, height: 1832, "stroke-width": 1.2 }, foil);
+  el("path", { d: archPath(off(22), 0, false), "stroke-width": 1.4 }, foil);
+  el("path", { d: archPath(AR, 6, false), "stroke-width": 4.2 }, foil);
+  el("path", { d: archPath(off(-16), 0, false), "stroke-width": 1.2, opacity: .7 }, foil);
+  el("image", { href: "../../src/assets/orn-band.webp", x: 200, y: 1752, width: 680, height: 50, opacity: .95 }, s);
+})();
+
+// ── the night: a port of src/components/Sky.jsx, same seeds, in three layers of roofs ──
+const W = 1260, H = 252;
 function buildCity(seed, { minH, maxH, mangh, windows, gap }) {
   const r = rng(seed); const roofs = [], manghs = [], wins = []; let x = -20;
   while (x < W + 20) {
@@ -341,37 +584,73 @@ function buildCity(seed, { minH, maxH, mangh, windows, gap }) {
   }
   return { roofs: roofs.join(""), manghs: manghs.join(""), wins };
 }
-const NS = "http://www.w3.org/2000/svg";
-const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
-(function city() {
-  const backG = document.getElementById("cityBack"), svg = document.getElementById("cityFront");
-  const back = buildCity(7, { minH: 70, maxH: 150, mangh: .55, windows: 0, gap: 4 });
+const WINS = [];
+(function night() {
+  const far = buildCity(7, { minH: 80, maxH: 170, mangh: .55, windows: 0, gap: 4 });
+  el("path", { d: far.roofs + far.manghs }, el("g", { class: "c-far" }, $("cityFar")));
+  const mid = buildCity(4512, { minH: 60, maxH: 130, mangh: .6, windows: .12, gap: 6 });
+  const mg = el("g", { class: "c-mid" }, $("cityMid"));
+  el("path", { d: mid.roofs + mid.manghs }, mg);
+  const mw = el("g", { class: "wins" }, $("cityMid"));
+  mid.wins.forEach((w) => WINS.push({ e: el("rect", { x: w.x, y: w.y, width: 4, height: 6, rx: 2, class: w.warm ? "" : "cool" }, mw), at: w.at * .5 + .45, dim: .55 }));
+
+  const svg = $("city");
   const front = buildCity(27122026, { minH: 38, maxH: 104, mangh: .7, windows: .34, gap: 10 });
-  el("path", { d: back.roofs + back.manghs }, el("g", { class: "sky-back" }, backG));
-  el("path", { class: "sky-front", d: front.roofs + front.manghs }, svg);
+  el("path", { class: "c-near", d: front.roofs + front.manghs }, svg);
   const mx = 840;
-  el("path", { class: "sky-front", d:
+  el("path", { class: "c-near", d:
     `M${mx} ${H}V${H - 70}h90V${H}Z M${mx + 10} ${H - 70}a35 34 0 0 1 70 0Z M${mx + 44} ${H - 104}h2v-12h-2Z` +
     `M${mx + 100} ${H}V${H - 150}h10V${H}Z M${mx + 96} ${H - 130}h18v4h-18Z M${mx + 98} ${H - 150}a7 9 0 0 1 14 0Z M${mx + 104.2} ${H - 159}h1.6v-7h-1.6Z` }, svg);
   // the house dressed for the wedding
   const x = 292, w = 150, top = H - 128;
-  el("path", { class: "sky-front", d: `M${x} ${H}V${top}h${w}V${H}Z` }, svg);
-  el("path", { class: "sky-front", d: `M${x + w / 2 - 16} ${top}v-10h32v10Z M${x + w / 2 - 18} ${top - 10}a18 16 0 0 1 36 0Z M${x + w / 2 - 1} ${top - 26}h2v-8h-2Z` }, svg);
-  const lights = el("g", { class: "sky-lights", style: "--at:.1" }, svg);
-  for (let sx = x + 6; sx <= x + w - 6; sx += 9) { const len = 40 + ((sx * 7) % 50); for (let y = top + 6; y < top + len; y += 6) el("circle", { cx: sx, cy: y, r: 1.25 }, lights); }
-  for (let i = 0; i < 5; i++) { const x0 = x + (w / 5) * i, x1 = x0 + w / 5; for (let t = .08; t < 1; t += .12) el("circle", { cx: x0 + (x1 - x0) * t, cy: top + 4 + Math.sin(Math.PI * t) * 12, r: 1.4 }, lights); }
-  const wg = el("g", { class: "sky-wins" }, svg);
-  front.wins.filter((w) => !(w.x > 286 && w.x < 446) && !(w.x > 834 && w.x < 946)).forEach((w) =>
-    el("rect", { x: w.x, y: w.y, width: 5, height: 8, rx: 2.5, ry: 2.5, class: w.warm ? "" : "cool", style: `--at:${w.at}` }, wg));
-  const sr = rng(1226), stars = document.getElementById("stars");
-  for (let i = 0; i < 140; i++) {
-    const s = document.createElement("i"), size = sr() < .12 ? 4.4 : 2 + sr() * 1.6;
-    s.style.cssText = `left:${sr() * 100}%;top:${sr() * 100}%;width:${size}px;height:${size}px;--at:${.18 + sr() * .62};--o:${.45 + sr() * .55}`;
-    stars.appendChild(s);
+  el("path", { class: "c-near", d: `M${x} ${H}V${top}h${w}V${H}Z` }, svg);
+  el("path", { class: "c-near", d: `M${x + w / 2 - 16} ${top}v-10h32v10Z M${x + w / 2 - 18} ${top - 10}a18 16 0 0 1 36 0Z M${x + w / 2 - 1} ${top - 26}h2v-8h-2Z` }, svg);
+  const bulbs = [];
+  for (let sx = x + 6; sx <= x + w - 6; sx += 9) { const len = 40 + ((sx * 7) % 50); for (let y = top + 6; y < top + len; y += 6) bulbs.push([sx, y, 1.25]); }
+  for (let i = 0; i < 5; i++) { const x0 = x + (w / 5) * i, x1 = x0 + w / 5; for (let t = .08; t < 1; t += .12) bulbs.push([x0 + (x1 - x0) * t, top + 4 + Math.sin(Math.PI * t) * 12, 1.4]); }
+  const lg = el("g", { class: "blights", id: "houseGlow", filter: "url(#bloom)" }, svg);
+  const lb = el("g", { class: "blights", id: "houseLights" }, svg);
+  bulbs.forEach(([cx, cy, r]) => { el("circle", { cx, cy, r: r * 2.4 }, lg); el("circle", { cx, cy, r }, lb); });
+  const glow = el("g", { class: "wins", id: "winGlow", filter: "url(#bloom)" }, svg);
+  const wg = el("g", { class: "wins" }, svg);
+  front.wins.filter((w) => !(w.x > 286 && w.x < 446) && !(w.x > 834 && w.x < 946)).forEach((w) => {
+    el("rect", { x: w.x - 2, y: w.y - 2, width: 9, height: 12, rx: 4, class: w.warm ? "" : "cool", opacity: .7 }, glow);
+    WINS.push({ e: el("rect", { x: w.x, y: w.y, width: 5, height: 8, rx: 2.5, class: w.warm ? "" : "cool" }, wg), at: w.at * .5 + .4, dim: 1 });
+  });
+
+  const sr = rng(1226);
+  for (let i = 0; i < 260; i++) {
+    const s = document.createElement("i"), size = 1.4 + sr() * 1.8;
+    s.style.cssText = `left:${sr() * 100}%;top:${sr() * 100}%;width:${size}px;height:${size}px`;
+    s.dataset.at = .3 + sr() * .5; s.dataset.o = .35 + sr() * .5; s.dataset.ph = sr() * 6.3;
+    $("stars").appendChild(s);
   }
+  for (let i = 0; i < 34; i++) {
+    const s = document.createElement("i"), size = 2.8 + sr() * 2.4;
+    s.style.cssText = `left:${sr() * 100}%;top:${sr() * 90}%;width:${size}px;height:${size}px;box-shadow:0 0 ${size * 3}px rgba(255,240,210,.7)`;
+    if (i % 5 === 0) s.className = "glint";
+    s.dataset.at = .3 + sr() * .4; s.dataset.o = .7 + sr() * .3; s.dataset.ph = sr() * 6.3;
+    $("stars2").appendChild(s);
+  }
+  // thin clouds, lit from the moon
+  const cv = $("clouds"), cg = cv.getContext("2d"), f = fbm(77, 640, 450, 160, 5), im = cg.createImageData(640, 450);
+  for (let y = 0; y < 450; y++) for (let x2 = 0; x2 < 640; x2++) {
+    const band = Math.exp(-Math.pow((y - 250 - Math.sin(x2 / 90) * 40) / 90, 2));
+    const v = Math.max(0, f(x2, y) - .5) * 3.2 * band, i = (y * 640 + x2) * 4;
+    im.data[i] = 120; im.data[i + 1] = 128; im.data[i + 2] = 178; im.data[i + 3] = Math.min(255, v * 70);
+  }
+  cg.putImageData(im, 0, 0);
 })();
 
-// ── the lanterns ──
+// ── bokeh: a string of wedding lights hanging just in front of the lens, far out of focus ──
+(function () {
+  const p = $("bokehNight"), r = rng(31);
+  const dot = (x, y, s, o) => { const b = document.createElement("i"); b.style.cssText = `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;opacity:${o}`; p.appendChild(b); };
+  for (let i = 0; i < 22; i++) { const u = i / 21; dot(-60 + u * 1200, 1700 + Math.sin(u * Math.PI) * 140 + (r() - .5) * 40, 70 + r() * 70, .45 + r() * .4); }
+  for (let i = 0; i < 10; i++) dot(-40 + r() * 1160, 1450 + r() * 500, 40 + r() * 50, .3 + r() * .4);
+})();
+
+// ── the lanterns of the schedule ──
 const LANTERN = `<svg viewBox="0 0 40 70"><circle cx="20" cy="4" r="3" class="ln-metal" fill="none" stroke-width="1.4"/>
 <path d="M12 16c0-6 4-9 8-9s8 3 8 9Z" class="ln-cap"/><path d="M9 16h22l-2 3H11Z" class="ln-cap"/>
 <path d="M11 19h18l4 15-4 15H11l-4-15Z" class="ln-glass"/><path d="M11 19h18l4 15-4 15H11l-4-15Z" class="ln-lit"/>
@@ -386,29 +665,53 @@ const SCHED = [
   ["10:30 PM", "Rasms", "رسمون"],
   ["12:00 AM", "Rukhsati", "رخصتي"],
 ];
-const ROW_Y = [570, 760, 950, 1140, 1326];
-const rowsEl = document.getElementById("rows");
+const ROW_Y = [640, 960, 1270, 1560, 1870];
 const rows = SCHED.map(([tm, en, sd], i) => {
   const big = i === SCHED.length - 1;
   const r = document.createElement("div");
   r.className = "row" + (big ? " big" : "");
   r.style.top = ROW_Y[i] + "px";
-  r.innerHTML = `<i class="pool"></i><div class="tm">${tm}</div><div class="ln">${LANTERN}</div>
-    <div class="ev"><div class="en${big ? "" : " fit"}">${big ? `<span class="gf">${en}</span>` : en.replace("&", "&amp;")}</div><div class="sdl sd">${sd}</div></div>`;
-  rowsEl.appendChild(r);
-  return { r, pool: r.querySelector(".pool"), tm: r.querySelector(".tm"), lit: r.querySelector(".ln-lit"),
-    flame: r.querySelector(".ln-flame"), ev: r.querySelector(".ev"), en: r.querySelector(".en") };
+  r.innerHTML = `<i class="halo"></i><div class="tm sc"><span class="foil lt">${tm}</span></div><div class="ln">${LANTERN}</div>
+    <div class="ev"><div class="en ${big ? "" : "ink glow"}">${big ? `<span class="foil">${en}</span>` : en.replace("&", "&amp;")}</div><div class="sdl sd glow" style="color:var(--gold-p)">${sd}</div></div>`;
+  $("rows").appendChild(r);
+  return { r, halo: r.querySelector(".halo"), tm: r.querySelector(".tm"), lit: r.querySelector(".ln-lit"),
+    flame: r.querySelector(".ln-flame"), ev: r.querySelector(".ev") };
 });
 
-// ── the gold leaf over the date, and the scratch that lifts it ──
-const leaf = document.getElementById("leaf");
-const LW = 820, LH = 690;
+// ── the gold leaf over the date: a crinkled foil, lit once, and the scratch that lifts it ──
+const leaf = $("leaf"), LW = 740, LH = 860;
 leaf.width = LW; leaf.height = LH;
 const lctx = leaf.getContext("2d");
-// a hand's zigzag down the leaf: strokes leaning across it, as a thumbnail scratches
+const LEAF = tile(LW, LH, (g) => {
+  const hgt = fbm(21, LW + 4, LH + 4, 70, 5), im = g.createImageData(LW, LH), d = im.data;
+  const hv = (x, y) => Math.abs(hgt(x + 2, y + 2) - .5) * 2;
+  const Lx = -.5, Ly = -.6, Lz = .62;
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) {
+    const nx = (hv(x - 1, y) - hv(x + 1, y)) * 5, ny = (hv(x, y - 1) - hv(x, y + 1)) * 5, nz = 1;
+    const nl = Math.hypot(nx, ny, nz), dif = Math.max(0, (nx * Lx + ny * Ly + nz * Lz) / nl);
+    const hx = Lx, hy = Ly, hz = Lz + 1, hl = Math.hypot(hx, hy, hz);
+    const spec = Math.pow(Math.max(0, (nx * hx + ny * hy + nz * hz) / (nl * hl)), 40);
+    const grad = .82 + .18 * (1 - y / LH);
+    const i = (y * LW + x) * 4;
+    d[i] = Math.min(255, (196 * dif + 40) * grad + spec * 255);
+    d[i + 1] = Math.min(255, (150 * dif + 26) * grad + spec * 235);
+    d[i + 2] = Math.min(255, (72 * dif + 8) * grad + spec * 190);
+    d[i + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  g.strokeStyle = "rgba(90,52,14,.6)"; g.lineWidth = 3; g.strokeRect(18, 18, LW - 36, LH - 36);
+  g.strokeStyle = "rgba(255,240,200,.35)"; g.lineWidth = 1.2; g.strokeRect(30, 30, LW - 60, LH - 60);
+  // the heart guests scratch on the site, struck into the leaf
+  g.save(); g.translate(LW / 2, LH / 2); g.scale(3.4, 3.4);
+  g.beginPath(); g.moveTo(0, 26);
+  g.bezierCurveTo(-34, 2, -30, -26, -12, -26); g.bezierCurveTo(-4, -26, 0, -20, 0, -14);
+  g.bezierCurveTo(0, -20, 4, -26, 12, -26); g.bezierCurveTo(30, -26, 34, 2, 0, 26); g.closePath(); g.restore();
+  g.strokeStyle = "rgba(80,40,10,.55)"; g.lineWidth = 4; g.stroke();
+  g.save(); g.translate(0, 2); g.strokeStyle = "rgba(255,240,200,.3)"; g.lineWidth = 2; g.stroke(); g.restore();
+});
 const STROKE = (() => {
-  const pts = []; let y = -40, left = true;
-  while (y < LH + 90) { pts.push([left ? 40 : LW - 40, y]); y += 78; left = !left; }
+  const pts = [], r = rng(55); let y = -50, left = true;
+  while (y < LH + 120) { pts.push([left ? -70 - r() * 30 : LW + 70 + r() * 30, y]); y += 70 + r() * 14; left = !left; }
   const segs = []; let total = 0;
   for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(l); total += l; }
   return { pts, segs, total };
@@ -416,46 +719,43 @@ const STROKE = (() => {
 function drawLeaf(s) {
   lctx.globalCompositeOperation = "source-over";
   lctx.clearRect(0, 0, LW, LH);
-  const g = lctx.createLinearGradient(0, 0, 0, LH);
-  g.addColorStop(0, "#f8e6b8"); g.addColorStop(.42, "#e6c47e"); g.addColorStop(.72, "#c9a35e"); g.addColorStop(1, "#a8834a");
-  lctx.fillStyle = g; lctx.fillRect(0, 0, LW, LH);
-  const sh = lctx.createLinearGradient(0, 0, LW, LH);
-  sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(.48, "rgba(255,248,220,.35)"); sh.addColorStop(.56, "rgba(255,255,255,0)");
-  lctx.fillStyle = sh; lctx.fillRect(0, 0, LW, LH);
-  lctx.strokeStyle = "rgba(110,70,20,.45)"; lctx.lineWidth = 2.5;
-  lctx.strokeRect(16, 16, LW - 32, LH - 32);
-  lctx.strokeStyle = "rgba(110,70,20,.22)"; lctx.lineWidth = 1.2;
-  lctx.strokeRect(28, 28, LW - 56, LH - 56);
-  // a heart struck into the leaf, the one guests scratch on the site
-  lctx.save(); lctx.translate(LW / 2, LH / 2 - 10); lctx.scale(2.3, 2.3);
-  lctx.beginPath(); lctx.moveTo(0, 26);
-  lctx.bezierCurveTo(-34, 2, -30, -26, -12, -26); lctx.bezierCurveTo(-4, -26, 0, -20, 0, -14);
-  lctx.bezierCurveTo(0, -20, 4, -26, 12, -26); lctx.bezierCurveTo(30, -26, 34, 2, 0, 26); lctx.closePath();
-  lctx.restore();
-  lctx.strokeStyle = "rgba(90,40,16,.5)"; lctx.lineWidth = 3; lctx.stroke();
+  lctx.drawImage(LEAF, 0, 0);
   if (s <= 0) return;
   lctx.globalCompositeOperation = "destination-out";
-  lctx.lineCap = "round"; lctx.lineJoin = "round"; lctx.lineWidth = 150;
-  lctx.beginPath();
-  const { pts, segs, total } = STROKE;
+  lctx.lineCap = "round"; lctx.lineJoin = "round";
+  const { pts, segs, total } = STROKE, r = rng(91);
+  // three passes of slightly different width and offset give the scratch a ragged edge
+  for (const [wdt, ox, oy] of [[150, 0, 0], [128, 9, -7], [136, -8, 8]]) {
+    lctx.lineWidth = wdt; lctx.beginPath();
+    let left = s * total; lctx.moveTo(pts[0][0] + ox, pts[0][1] + oy);
+    for (let i = 1; i < pts.length && left > 0; i++) {
+      const u = Math.min(1, left / segs[i - 1]);
+      lctx.lineTo(pts[i - 1][0] + ox + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + oy + (pts[i][1] - pts[i - 1][1]) * u);
+      left -= segs[i - 1];
+    }
+    lctx.stroke();
+  }
+  // flecks of leaf torn away along the way
   let left = s * total;
-  lctx.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length && left > 0; i++) {
     const u = Math.min(1, left / segs[i - 1]);
-    lctx.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u);
+    for (let k = 0; k < 14 * u; k++) {
+      const v = r(), px = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * v * u, py = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * v * u;
+      const a = r() * 6.3, d = 70 + r() * 18;
+      lctx.beginPath(); lctx.arc(px + Math.cos(a) * d, py + Math.sin(a) * d, 3 + r() * 9, 0, 6.3); lctx.fill();
+    }
     left -= segs[i - 1];
   }
-  lctx.stroke();
 }
 
-// lines marked .fit are made to fit the page if a name runs long
+// lines marked .fit are made to fit if a name runs long
 function fit() {
   document.querySelectorAll(".fit").forEach((n) => {
     const max = n.clientWidth; let fs = parseFloat(getComputedStyle(n).fontSize);
     let probe = n.firstElementChild;
     if (!probe) { probe = document.createElement("span"); probe.textContent = n.textContent; n.textContent = ""; n.appendChild(probe); }
     probe.style.whiteSpace = "nowrap"; probe.style.display = "inline-block";
-    while (probe.offsetWidth > max - 24 && fs > 20) { fs -= 1; n.style.fontSize = fs + "px"; }
+    while (probe.offsetWidth > max - 16 && fs > 20) { fs -= 1; n.style.fontSize = fs + "px"; }
   });
 }
 
@@ -463,155 +763,237 @@ function fit() {
 const C = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (t, a, b) => C((t - a) / (b - a));
 const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eo5 = (x) => 1 - Math.pow(1 - x, 5);
 const ei = (x) => x * x * x;
 const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const ess = (x) => x * x * (3 - 2 * x);
 const lerp = (a, b, u) => a + (b - a) * u;
-const $ = (id) => document.getElementById(id);
-const fadeUp = (node, t, at, dur = 1.1, dist = 28) => {
+const D2R = Math.PI / 180;
+const show = (n, on) => { n.style.visibility = on ? "visible" : "hidden"; };
+// reveals, each with its own character
+function press(n, t, at, dur = 1.1) {              // foil pressed in: from large and soft, to set
+  const u = eo5(seg(t, at, at + dur));
+  n.style.opacity = u; n.style.transform = `scale(${lerp(1.08, 1, u)})`;
+  n.style.filter = u < 1 ? `blur(${(1 - u) * 10}px)` : "none";
+}
+function write(n, t, at, dur = 1.2, dir = 90) {   // a soft-edged wipe, in the direction the line is written
+  const u = ess(seg(t, at, at + dur)), w = lerp(-20, 120, u);
+  n.style.webkitMaskImage = u >= 1 ? "none" : `linear-gradient(${dir}deg,#000 ${w - 20}%,transparent ${w}%)`;
+  n.style.opacity = u > 0 ? 1 : 0;
+}
+function rise(n, t, at, dur = 1.2, dist = 30) {
   const u = eo(seg(t, at, at + dur));
-  node.style.opacity = u; node.style.transform = `translateY(${(1 - u) * dist}px)`;
-  node.style.filter = u < 1 ? `blur(${(1 - u) * 6}px)` : "none";
-};
-// a group of lines: each comes in on its own beat, then the group leaves together
-function scene(id, t, ins, out, dur = 1.0) {
-  const g = $(id), kids = [...g.children].filter((n) => n.tagName !== "I" && n.tagName !== "CANVAS");
-  const o = eio(seg(t, out, out + .55));
-  g.style.visibility = t < ins[0] - .05 || o >= 1 ? "hidden" : "visible";
-  g.style.opacity = 1 - o;
-  g.style.transform = `translateY(${-40 * o}px)`;
-  kids.forEach((n, i) => fadeUp(n, t, ins[Math.min(i, ins.length - 1)], dur));
+  n.style.opacity = u; n.style.transform = `translateY(${(1 - u) * dist}px)`;
+  n.style.filter = u < 1 ? `blur(${(1 - u) * 5}px)` : "none";
+}
+// a page leaves as if its foil lifted away
+function leave(n, t, at, dur = .55) {
+  const u = seg(t, at, at + dur);
+  n.style.filter = u > 0 && u < 1 ? "url(#dsv)" : "none";
+  if (u > 0 && u < 1) $("dsvA").setAttribute("intercept", (1 - u * 8).toFixed(3));
+  n.style.transform = `translateY(${-24 * ess(u)}px)`;
+  return u;
 }
 
-// the music's own beats, in video time (the track from 0:30): the swell, the breath, the downbeat
-// after it, and the phrase every 3s that follows
-const SWELL = 6.2, DROP = 18.15;
-const LIGHT = [27.9, 29.15, 30.4, 31.65, 32.6];
 const DURATION = 46;
-
+const LIGHT = [27.6, 28.9, 30.1, 31.3, 32.6];
 window.DURATION = DURATION;
+
+// the camera over the table
+const TH = 33;                                   // the table's tilt away from the camera
+function tableCam(t) {
+  const push = ess(seg(t, 0, 3.4)), follow = eio(seg(t, 3.3, 5.6));
+  return {
+    x: lerp(-14, 0, push),
+    y: lerp(90, 60, push) + 760 * follow,
+    z: lerp(-170, 40, push) + 330 * follow,
+    rz: lerp(-3.2, 0, eio(seg(t, 0, 5.6))),
+    th: TH - 4 * push + 2 * follow,
+  };
+}
+function toWorld(c, v) {                       // table-local (x,y,z) about its centre → world
+  const rz = c.rz * D2R, th = c.th * D2R;
+  const x1 = v[0] * Math.cos(rz) - v[1] * Math.sin(rz), y1 = v[0] * Math.sin(rz) + v[1] * Math.cos(rz), z1 = v[2];
+  return [c.x + x1, c.y + y1 * Math.cos(th) - z1 * Math.sin(th), c.z + y1 * Math.sin(th) + z1 * Math.cos(th)];
+}
+const CARD_Y0 = 12, CARD_OUT = -1150, CARD_S0 = 600 / 1080, LIFT0 = 5.3;
+
 window.render = function (t) {
-  // the sky: dusk at the envelope; under the page it darkens; night falls as the schedule lights
-  const p = lerp(0, .3, seg(t, 4, 20.6)) + .55 * eio(seg(t, 26.6, 33.5)) + .15 * eio(seg(t, 33.5, 37));
-  $("sky").style.setProperty("--p", p.toFixed(4));
-  const moon = $("moon");
-  moon.style.opacity = C(p * 4 - .3);
-  moon.style.bottom = lerp(150, 400, eo(C(p))) + "px";
-  // parallax: a slow camera drift, the near roofs passing faster than the far ones
-  const cam = t / DURATION;
-  $("cityBack").setAttribute("transform", `translate(${lerp(10, -10, cam).toFixed(2)} 0)`);
-  $("cityFront").setAttribute("transform", `translate(${lerp(30, -30, cam).toFixed(2)} 0)`);
-  $("stars").style.transform = `translateX(${lerp(4, -4, cam)}px)`;
-  moon.style.transform = `translateX(${lerp(8, -8, cam)}px)`;
+  const f = Math.round(t * 30);
 
-  // opening: already composed at t=0; a slow settle, then the seal lifts and the flap opens
-  const settle = eo(seg(t, 0, 4.4));
-  const tOut = eio(seg(t, 4.2, 5.0));
-  $("titles").style.opacity = 1 - tOut;
-  $("titles").style.transform = `translateY(${12 - 12 * settle - 60 * tOut}px)`;
-  $("titles").style.visibility = tOut >= 1 ? "hidden" : "visible";
+  // ════ the table ════
+  const tableOn = t < 7.1;
+  show($("table"), tableOn); show($("dof"), t < 4.7); show($("lamp"), tableOn);
+  const cam = tableCam(t);
+  // as the card is lifted the table falls away behind it
+  const drop = 900 * eio(seg(t, 5.3, 6.8));
+  $("table").style.transform = `translate3d(${cam.x}px,${cam.y}px,${(cam.z - drop).toFixed(2)}px) rotateX(${cam.th}deg) rotateZ(${cam.rz}deg)`;
+  // focus: the far cloth soft until the card comes out; then the whole table falls out of focus
+  $("dof").style.opacity = 1 - seg(t, 3.4, 4.6);
+  const defocus = seg(t, 5.4, 6.8);
+  $("table").style.filter = defocus > 0 ? `blur(${(defocus * 9).toFixed(2)}px) brightness(${(1 - defocus * .35).toFixed(3)})` : "none";
+  $("lamp").style.opacity = (.75 + .08 * Math.sin(t * 7.3) + .05 * Math.sin(t * 13.1)) * (1 - seg(t, 5.8, 7));
 
-  const sink = ei(seg(t, 6.0, 7.2));
-  const envT = `translateY(${sink * 860}px) scale(${lerp(1, 1.02, settle)})`;
-  for (const id of ["eFace", "eFlapBack", "ePocket", "eFlap", "eSeal"]) {
-    $(id).style.transform = envT; $(id).style.opacity = 1 - sink;
-    $(id).style.visibility = sink >= 1 ? "hidden" : "visible";
+  // the flap opens with the seal on it
+  const a = 180 * eio(seg(t, 2.2, 3.6));
+  $("flap").style.transform = `rotateX(${a}deg)`;
+  $("flap").style.zIndex = a < 90 ? 3 : 0;
+  $("flapShade").style.opacity = .3 * Math.sin(a * D2R);
+  $("flapBackShade").style.opacity = .55 - .3 * seg(a, 90, 180);
+  const press0 = seg(t, 1.95, 2.2);
+  $("seal").style.transform = `scale(${1 - .04 * Math.sin(press0 * Math.PI)})`;
+
+  // the card: drawn up out of the pocket, then lifted to the camera on the swell
+  const slide = eio(seg(t, 3.4, 5.4)), lift = eio(seg(t, 5.3, 7.0));
+  const cy = lerp(CARD_Y0, CARD_OUT, slide);
+  const P0 = toWorld(cam, [0, cy, 0]);
+  const up = Math.sin(Math.PI * seg(t, 5.3, 6.6)) * 140;
+  const P = [lerp(P0[0], 0, lift), lerp(P0[1], 0, lift) - up * .4, lerp(P0[2], 0, lift) + up];
+  const sc = lerp(CARD_S0, 1, lift);
+  const push = 1 + .035 * ess(seg(t, 7, 20));
+  // through the arch: its middle opens onto the night, and the camera goes through
+  const thru = ei(seg(t, 20.25, 21.3));
+  const k = sc * push * (1 + 5.5 * thru);
+  const card = $("card");
+  // on the table the card is a sheet inside the envelope, stacked between the liner and the pocket;
+  // once it is lifted it is its own object in front of the camera
+  if (t < LIFT0) {
+    if (card.parentNode !== $("env")) $("env").insertBefore(card, $("pocket"));
+    card.style.transformOrigin = "50% 50%";
+    card.style.left = (340 - 540) + "px"; card.style.top = (560 - 960 + cy) + "px";
+    card.style.transform = `scale(${CARD_S0})`;
+  } else {
+    if (card.parentNode !== $("view")) $("view").appendChild(card);
+    card.style.left = card.style.top = "0px";
+    card.style.transformOrigin = thru > 0 ? "50% 54%" : "50% 50%";
+    card.style.transform = `translate3d(${P[0].toFixed(2)}px,${P[1].toFixed(2)}px,${P[2].toFixed(2)}px) rotateX(${(cam.th * (1 - lift)).toFixed(3)}deg) rotateZ(${(cam.rz * (1 - lift)).toFixed(3)}deg) scale(${k.toFixed(5)})`;
   }
-  const press = seg(t, 2.3, 2.55), lift = eo(seg(t, 2.6, 3.3));
-  const seal = $("seal");
-  seal.style.transform = `translateY(${-40 * lift}px) scale(${1 - .07 * press * (1 - lift) + .14 * lift})`;
-  seal.style.opacity = 1 - lift;
-  const a = 177 * eio(seg(t, 3.1, 4.4));
-  const front = a < 90;
-  $("eFlap").style.visibility = front && sink < 1 ? "visible" : "hidden";
-  $("eFlapBack").style.visibility = !front && sink < 1 ? "visible" : "hidden";
-  const flapT = `perspective(1800px) rotateX(${-a}deg)`;
-  $("eFlap").firstElementChild.style.transform = flapT;
-  $("eFlapBack").firstElementChild.style.transform = flapT;
+  show(card, t < 21.3);
+  const open = ess(seg(t, 19.95, 20.55));
+  $("stockIn").style.opacity = 1 - open;
+  $("cardLight").style.opacity = 1 - open;
+  show($("night"), t > 19.9);
+  $("cardShadow").style.top = (1740 + 1120 / 2 - 1067 / 2 + cy) + "px";
+  $("cardShadow").style.opacity = .7 * Math.sin(Math.PI * seg(t, 5.3, 6.6));
 
-  // the letter: out of the pocket, then open to the whole screen on the swell
-  const rise = eio(seg(t, 4.5, 5.7)), grow = eio(seg(t, 5.75, 7.0));
-  const k0 = 300 / 1080, smallCY = 1230, upCY = smallCY - 560;
-  const k = lerp(k0, 1, grow);
-  const cy = lerp(lerp(smallCY, upCY, rise), 960, grow);
-  const leave = eio(seg(t, 20.0, 21.0));
-  const pg = $("page");
-  pg.style.top = (cy - 960) + "px";
-  pg.style.transform = `scale(${k * (1 + .06 * leave)})`;
-  pg.style.opacity = (1 - leave);
-  pg.style.zIndex = t < 5.6 ? "" : 5;
-  pg.style.visibility = leave >= 1 ? "hidden" : "visible";
-  const sh = seg(t, 6.6, 8.6);
-  $("sheen").style.backgroundPosition = `${lerp(100, -10, eio(sh))}% 0`;
-  $("sheen").style.opacity = sh > 0 && sh < 1 ? 1 : 0;
+  // the light on the card: where it falls moves as the card turns, and the foil answers it
+  const tilt = cam.th * (1 - lift);
+  const az = 228 + 26 * Math.sin(t * .45) - tilt * 1.4 + 40 * eio(seg(t, 6.2, 7.6));
+  const elv = 38 + tilt * .7 + 10 * Math.sin(t * .31);
+  $("fl1").setAttribute("azimuth", az.toFixed(2)); $("fl1").setAttribute("elevation", elv.toFixed(2));
+  $("fl2").setAttribute("azimuth", az.toFixed(2)); $("fl2").setAttribute("elevation", (elv + 18).toFixed(2));
+  const lx = 50 + 26 * Math.cos(az * D2R), ly = 40 + 18 * Math.sin(az * D2R);
+  $("cardLight").style.background = `radial-gradient(70% 45% at ${lx.toFixed(1)}% ${ly.toFixed(1)}%,rgba(255,226,180,.5),transparent 70%),radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.55))`;
+  // a sweep of light across the card as it comes to rest, and again when the date is revealed
+  const s1 = seg(t, 6.5, 8.1), s2 = seg(t, 18.15, 19.5), sv = s1 > 0 && s1 < 1 ? s1 : s2, sp = lerp(-30, 110, ess(sv));
+  $("cardSheen").style.opacity = sv > 0 && sv < 1 ? Math.sin(sv * Math.PI) * .9 : 0;
+  $("cardSheen").style.background = `linear-gradient(112deg,transparent ${sp - 14}%,rgba(255,236,200,.16) ${sp - 3}%,rgba(255,244,220,.3) ${sp}%,rgba(255,236,200,.16) ${sp + 3}%,transparent ${sp + 14}%)`;
 
-  // the card's text, a page at a time
-  scene("pHosts", t, [6.5, 6.75, 7.2, 7.4, 7.9, 8.6, 9.0], 10.5);
-  scene("pTitle", t, [10.95, 11.35, 11.9, 12.15], 13.9);
-  scene("pCouple", t, [14.3, 14.6, 14.95, 15.2, 15.5, 15.8], 17.0, .9);
+  // ════ the card's pages ════
+  const pH = $("pHosts"); leave(pH, t, 10.35, .55); show(pH, t < 10.9);
+  const pT = $("pTitle"); leave(pT, t, 13.85, .5); show(pT, t > 10.6 && t < 14.35);
+  write($("tB"), t, 10.75, 1.05); write($("tA"), t, 11.55, .45); write($("tR"), t, 11.85, 1.1); write($("tS"), t, 12.6, .9, 270);
+  const pC = $("pCouple"); leave(pC, t, 16.75, .5); show(pC, t > 14.1 && t < 17.25);
+  press($("k0"), t, 14.2, 1.0); rise($("k1"), t, 14.75, .9); write($("k2"), t, 15.0, .55);
+  press($("k3"), t, 15.25, 1.0); rise($("k4"), t, 15.8, .9); write($("k5"), t, 16.05, .7, 270);
   // the date: the leaf is on it when the page turns, scratched through the breath in the music,
   // gone on the downbeat
-  // the page comes in as one piece, leaf and all, so the date never shows through a half-faded leaf
-  const dIn = eo(seg(t, 17.2, 17.65)), dOut = eio(seg(t, 20.0, 20.55));
-  $("pDate").style.visibility = t < 17.15 || dOut >= 1 ? "hidden" : "visible";
-  $("pDate").style.opacity = dIn * (1 - dOut);
-  $("pDate").style.transform = `translateY(${18 * (1 - dIn) - 40 * dOut}px)`;
-  fadeUp($("dSeat"), t, 18.6, 1.0);
-  drawLeaf(eio(seg(t, 17.75, 18.12)));
-  leaf.style.opacity = 1 - seg(t, 18.08, 18.35);
+  const pD = $("pDate");
+  leave(pD, t, 19.75, .5); show(pD, t > 17.1 && t < 20.25);
+  pD.style.opacity = eo(seg(t, 17.15, 17.55));
+  drawLeaf(eio(seg(t, 17.7, 18.12)));
+  leaf.style.opacity = 1 - seg(t, 18.06, 18.3);
+  $("dateGlow").style.opacity = .9 * Math.sin(Math.PI * seg(t, 18.1, 19.9));
+  rise($("dSeat"), t, 18.6, 1.0);
 
-  // the verse, over the darkening sky
+  // ════ the night ════
+  const p = lerp(.55, .62, seg(t, 19.9, 26.6)) + .3 * eio(seg(t, 26.6, 33)) + .08 * eio(seg(t, 33, 37));
+  $("sky").style.setProperty("--p", p.toFixed(4));
+  // after the arch, a slow tilt up for the verse, down the lantern chain, then a crane down onto
+  // the city for the farewell; the far roofs move least
+  const tiltUp = ess(seg(t, 20.3, 26.8)), tiltDn = eio(seg(t, 26.6, 34.0)), crane = ess(seg(t, 35.2, 46));
+  const camY = 140 * tiltUp - 140 * tiltDn - 40 * crane;
+  const zoom = lerp(1.18, 1, eo(seg(t, 20.3, 22.5))) * (1 + .05 * crane);
+  const dr = t / DURATION;
+  $("sky").style.transform = `translateY(${(camY * .15).toFixed(2)}px) scale(${(zoom * .5 + .5).toFixed(4)})`;
+  $("clouds").style.transform = `translate(${lerp(-30, 30, dr).toFixed(2)}px,${(camY * .3).toFixed(2)}px)`;
+  for (const [id, px, dy] of [["cityFar", 22, .55], ["cityMid", 46, .75], ["city", 78, 1]]) {
+    $(id).style.transformOrigin = "50% 100%";
+    $(id).style.transform = `translate(${lerp(px / 2, -px / 2, dr).toFixed(2)}px,${(camY * dy).toFixed(2)}px) scale(${zoom.toFixed(4)})`;
+  }
+  $("bokehNight").style.transform = `translate(${lerp(60, -80, dr).toFixed(2)}px,${(camY * 1.6 + 40).toFixed(2)}px)`;
+  $("bokehNight").style.opacity = .6 + .4 * seg(t, 33, 37);
+  const moon = $("moon");
+  moon.style.opacity = C(p * 3 - .9) * (1 - ess(seg(t, 26.4, 27.4)) + ess(seg(t, 35.2, 36.4)));
+  // over the verse it sits low over the roofs; it comes back for the farewell beside the QR,
+  // clear of the URL line under it (the bride's URL runs to the right edge)
+  moon.style.bottom = (t < 31 ? lerp(430, 460, ess(seg(t, 20, 27))) : lerp(640, 670, ess(seg(t, 35.2, 46)))) + "px";
+  for (const n of $("stars").children) n.style.opacity = (C((p - n.dataset.at) * 6) * n.dataset.o * (.82 + .18 * Math.sin(t * 1.7 + +n.dataset.ph))).toFixed(3);
+  for (const n of $("stars2").children) n.style.opacity = (C((p - n.dataset.at) * 6) * n.dataset.o * (.8 + .2 * Math.sin(t * 1.3 + +n.dataset.ph))).toFixed(3);
+  $("stars").style.transform = `translateY(${(camY * .08).toFixed(2)}px)`;
+  $("stars2").style.transform = `translateY(${(camY * .12).toFixed(2)}px)`;
+  for (const w of WINS) w.e.style.opacity = (C((p - w.at) * 10) * .95 * w.dim).toFixed(3);
+  $("winGlow").style.opacity = C((p - .5) * 3);
+  $("houseLights").style.opacity = $("houseGlow").style.opacity = C((p - .5) * 6);
+
+  // the verse
+  show($("verse"), t > 20.5 && t < 26.7);
   const vOut = eio(seg(t, 26.0, 26.6));
-  $("verse").style.visibility = t < 20.4 || vOut >= 1 ? "hidden" : "visible";
-  $("verse").style.opacity = 1 - vOut;
-  $("vScrim").style.opacity = eo(seg(t, 20.2, 21.2));
-  fadeUp($("v0"), t, 20.6, 1.2); fadeUp($("v1"), t, 21.0, 1.6); fadeUp($("v2"), t, 22.3, 1.4); fadeUp($("v3"), t, 23.4, 1.2);
+  $("verse").style.opacity = 1 - vOut; $("verse").style.transform = `translateY(${-50 * vOut}px)`;
+  $("vScrim").style.opacity = eo(seg(t, 20.8, 22));
+  press($("v0"), t, 21.0, 1.0); write($("v1"), t, 21.35, 1.6, 270); write($("v2"), t, 22.7, 1.4, 180); press($("v3"), t, 24.0, 1.0);
 
-  // the evening, hour by hour: a lantern lights on each phrase
+  // the evening: down the chain, a lantern lighting as each hour comes past
+  show($("sched"), t > 26.4 && t < 35.7);
   const sOut = eio(seg(t, 35.0, 35.6));
   $("sched").style.opacity = 1 - sOut;
-  $("sched").style.transform = `translateY(${-50 * sOut}px)`;
-  $("sched").style.visibility = t < 26.4 || sOut >= 1 ? "hidden" : "visible";
-  fadeUp($("sKick"), t, 26.6, 1.1); fadeUp($("sTitle"), t, 26.8, 1.1); fadeUp($("sSd"), t, 27.0, 1.1);
-  const th = eo(seg(t, 27.0, 28.4));
-  $("thread").style.clipPath = `inset(0 0 ${100 - th * 100}% 0)`;
+  $("schedCol").style.transform = `translateY(${(-640 * tiltDn - 40 * sOut).toFixed(2)}px)`;
+  rise($("sKick"), t, 26.6, 1.0); write($("sTitle"), t, 26.75, 1.1); write($("sSd"), t, 27.3, .8, 270);
+  $("chain").style.clipPath = `inset(0 0 ${(100 - eo(seg(t, 26.9, 29)) * 100).toFixed(2)}% 0)`;
   rows.forEach((row, i) => {
-    const appear = eo(seg(t, 27.1 + i * .14, 28.0 + i * .14));
-    const lit = eo(seg(t, LIGHT[i], LIGHT[i] + .8));
+    const appear = eo(seg(t, 27.0 + i * .3, 28.0 + i * .3));
+    const lit = eo(seg(t, LIGHT[i], LIGHT[i] + .7));
+    const fl = .92 + .05 * Math.sin(t * 9.1 + i * 2) + .03 * Math.sin(t * 17.3 + i);
     row.r.style.opacity = appear;
-    row.r.style.transform = `translateY(${(1 - appear) * 22}px)`;
-    row.lit.style.opacity = lit;
-    row.flame.style.opacity = eo(seg(t, LIGHT[i] + .2, LIGHT[i] + 1));
-    row.pool.style.opacity = lit;
-    row.tm.style.color = `rgba(247,227,181,${lerp(.4, 1, lit)})`;
-    row.ev.style.opacity = lerp(.42, 1, lit);
+    row.lit.style.opacity = lit * fl;
+    row.flame.style.opacity = eo(seg(t, LIGHT[i] + .15, LIGHT[i] + .9));
+    row.flame.setAttribute("transform", `translate(20 31) scale(${(.96 + .06 * Math.sin(t * 11 + i)).toFixed(3)} ${(.94 + .1 * Math.sin(t * 8.3 + i)).toFixed(3)}) translate(-20 -31)`);
+    row.halo.style.opacity = lit * fl;
+    row.tm.style.opacity = lerp(.35, 1, lit);
+    row.ev.style.opacity = lerp(.35, 1, lit);
   });
 
-  // farewell: where and how to answer
-  $("close").style.visibility = t > 35.4 ? "visible" : "hidden";
-  $("close").firstElementChild.style.opacity = eo(seg(t, 35.4, 36.4));
-  [35.6, 35.95, 36.3, 36.7, 37.0, 37.3, 37.7, 38.6].forEach((at, i) => fadeUp($("c" + i), t, at, 1.2));
+  // farewell
+  show($("close"), t > 35.3);
+  $("cScrim").style.opacity = eo(seg(t, 35.3, 36.5));
+  press($("c0"), t, 35.6, 1.2); rise($("c1"), t, 36.0); rise($("c2"), t, 36.3); press($("c3"), t, 36.6); rise($("c4"), t, 36.9);
+  rise($("c5"), t, 37.1); rise($("c6"), t, 37.4); rise($("c7"), t, 38.6, 1.3);
 
-  $("black").style.opacity = ei(seg(t, DURATION - 1.3, DURATION));
+  // a warm light leak as the letter opens on the swell, and as the camera passes the arch
+  const lk = Math.max(Math.sin(Math.PI * seg(t, 5.6, 7.4)) * .55, Math.sin(Math.PI * seg(t, 20.0, 21.6)) * .3);
+  $("leak").style.opacity = lk.toFixed(3);
+  $("leak").style.background = `radial-gradient(60% 40% at ${lerp(110, 70, seg(t, 5.6, 7.4)).toFixed(1)}% 12%,rgba(255,170,80,.7),transparent 70%),radial-gradient(50% 35% at 0% 90%,rgba(255,120,60,.35),transparent 70%)`;
+
+  // film grain, new every frame
+  const gc = $("grain"), gg = gc.getContext("2d"), gi = gg.createImageData(540, 960), gr = rng(f * 7919 + 1);
+  for (let i = 0; i < gi.data.length; i += 4) { const v = 128 + (gr() - .5) * 120; gi.data[i] = gi.data[i + 1] = gi.data[i + 2] = v; gi.data[i + 3] = 255; }
+  gg.putImageData(gi, 0, 0);
+
+  $("black").style.opacity = ei(seg(t, DURATION - 1.4, DURATION)).toFixed(3);
 };
 
 window.ready = (async () => {
   await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
-  const corner = new Image(); corner.src = "../../src/assets/orn-corner.webp"; await corner.decode();
-  await document.fonts.load("50px 'Noto Naskh Arabic'", "بسم");
-  await document.fonts.load("64px Lateef", "تاشقين");
-  await document.fonts.load("600 56px Lateef", "رخصتي");
-  await document.fonts.load("168px Italianno", "T");
-  await document.fonts.load("600 34px 'Cormorant SC'", "B");
-  await document.fonts.load("700 34px 'Cormorant SC'", "B");
-  await document.fonts.load("italic 40px 'Cormorant Garamond'", "K");
-  await document.fonts.load("600 48px 'Cormorant Garamond'", "G");
-  await document.fonts.load("400 48px 'Cormorant Garamond'", "G");
+  await window.cardReady;
+  for (const f of ["50px 'Noto Naskh Arabic'", "64px Lateef", "600 56px Lateef", "168px Italianno", "600 34px 'Cormorant SC'",
+    "700 34px 'Cormorant SC'", "italic 40px 'Cormorant Garamond'", "600 48px 'Cormorant Garamond'", "400 48px 'Cormorant Garamond'"])
+    await document.fonts.load(f, "Bبتاشقين");
   await document.fonts.ready;
   fit();
   return true;
 })();
 const q = new URLSearchParams(location.search).get("t");
-render(q ? +q : 0);
+window.ready.then(() => render(q ? +q : 0));
 </script>
 </body>
 </html>

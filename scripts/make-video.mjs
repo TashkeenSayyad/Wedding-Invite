@@ -101,7 +101,9 @@ execFileSync("ffmpeg", [
     "-af", `loudnorm=I=-18:TP=-1.5:LRA=11,afade=t=in:d=1.2,afade=t=out:st=${DURATION - 2.6}:d=2.6`,
     "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest",
   ] : []),
-  "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
+  // the film grain is what costs bits: crf 23 with the grain tune keeps it and the foil intact
+  // and brings a side in at ~15 MB, under the 16 MB a chat app will forward without re-cutting
+  "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-tune", "grain", "-pix_fmt", "yuv420p",
   "-profile:v", "high", "-level", "4.1", "-movflags", "+faststart",
   file,
 ], { stdio: "inherit" });

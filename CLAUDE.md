@@ -729,35 +729,58 @@ anyone. Until it is there the envelope opens in silence and `npm run check` warn
 out of the service worker entirely (no precache, no cache-served range requests — Safari will
 not play a whole-file reply to a range request).
 
-## Video invitation (Nov 2026)
+## Video invitation (Dec 2026 — the cinematic rebuild)
 
 `npm run video` → `out/baarat-rukhsati-invite.mp4` and its cover `.jpg`; `npm run video -- --bridal`
 → the bride's family's `…-bridal.mp4` / `.jpg` (1080×1920, 46s, 30fps, Alfaaz from 0:30 of the
 track, levelled to −16 LUFS — a shared video plays at the phone's volume, unlike the site's
 autoplaying copy). `scripts/video/scene.html` is the whole scene (`?side=bridal` for the bride's);
 `render(t)` is a pure function of time, so the script screenshots each frame with Playwright and
-hands them to ffmpeg (~6 min a side); `--still <t>` renders one frame.
+hands them to ffmpeg (~9 min a side, a frame takes about a second); `--still <t>` renders one frame.
 
-**It is not the card filmed.** The first cut put the card artwork on screen and scratched the date
-on it; the user asked for it to be made for video, "not a 1:1 conversion" — the card's lines are
-too small to read on a phone in the seconds a video gives them. Now the letter rises out of the
-envelope and opens into a full-screen page (the card's wine ground, its corner ornament, a gilt
-rule), and the card's text is set on it a page at a time at screen size: the hosts (with the family
-name on its own line), "Baarat / & Rukhsati", the couple, and the date under a leaf of gold that
-is scratched away. Then the page falls away to the night sky for the verse (Ar-Rum 30:21, as on
-the site), the lantern schedule (larger than the first cut, Sindhi especially), and a farewell
-with the venue, date, and a QR to this side's own page (wine on pale gold, the polarity every camera
-reads) above the URL.
+**History.** The first cut filmed the card artwork; the user asked for it to be made for video,
+"not a 1:1 conversion". The second set the card's text a page at a time on a flat wine page, and
+the user rejected that outright as looking like no effort. **Do not go back to flat pages.** The
+current version is built as a shot, with depth, light and material:
 
-The scene changes are cut to the music: the letter opens on the swell at 6.2s, the leaf is
-scratched in the breath at 17.6s and the date stands on the downbeat at 18.15s, a phrase lands
-every 3s after that (verse at 20.6, schedule at 26.6, farewell at 35.6), and the video ends as the
-track falls quiet at ~43s. Re-measure if `MUSIC_FROM` or the track changes. The skyline has two
-layers moving at different speeds. The first frame is already composed — names over the sealed
-envelope, no date — because it is what a chat shows before the video is played, and it is saved
-as the cover. No petals, sparks or loops — the restraint pass applies here too. All Sindhi is
-taken from `i18n.js`, because the Lateef subsets only hold glyphs the site uses. The video shows
-the date: it is the invitation itself, like the printed card.
+- **The table.** A sealed envelope lies on an ajrak cloth (indigo, madder rosettes; a generated
+  SVG tile plus a weave) under a warm lamp in the top-left corner. The pocket carries "Baarat &
+  Rukhsati", the couple and their Sindhi names in foil; the seal is wax with the monogram. The
+  camera pushes in, the flap opens (it has a liner and a real back face), the card slides out and
+  lifts to fill the frame on the swell at 6.2s while the table drops away out of focus.
+- **The card** is generated card stock (mottle, fibres, a debossed kakar-jaal watermark) with a
+  Mughal multifoil arch, the corner ornament cut from the artwork in the spandrels, and every line
+  set in **lit foil** — the SVG filter `#foil`, a metallic ramp under specular and diffuse lighting
+  whose light moves a little each frame, so the gold catches as the card turns. Pages: the hosts
+  (family name on its own line), "Baarat / & / Rukhsati", the couple, and the date under a
+  crinkled gold leaf that is scratched off in the breath at 17.6s; the date stands on the
+  downbeat at 18.15s.
+- **Through the arch.** The card stock inside the arch fades to reveal the night behind it, and
+  the camera flies through the arch into the sky (20.25–21.3s). The verse (Ar-Rum 30:21) writes
+  itself right to left; the schedule is a string of lanterns that light one by one as the camera
+  pans down them; the farewell carries the venue, the date, the QR to this side's own page (wine on
+  pale gold, the polarity every camera reads) and the URL. The moon sits low over the roofs for the
+  verse, is hidden for the schedule, and comes back beside the QR — clear of the bride's URL, which
+  runs to the right edge.
+- **The night** is three skyline layers with lit windows and the house in wedding lights,
+  moonlit clouds, two star fields and out-of-focus bokeh along the bottom, all moving at their
+  own depths. Film grain, a vignette and two light leaks (on the lift and the fly-through) sit
+  over everything.
+
+Chromium trap, learned the hard way: **do not share one `preserve-3d` context** between the
+table and the card. Chromium sorted the cloth over the card and hid it while it slid out. `#table`
+and `#card` are flat siblings under `#view` (one perspective), painted in DOM order; the envelope
+has its own perspective for the flap; and the card is reparented — inside the envelope (behind the
+pocket) until it lifts at 5.3s, then into `#view` with its world pose computed by `toWorld()`.
+
+Every texture is generated from a fixed seed, so a render is reproducible. The scene changes are
+cut to the music (swell 6.2, breath 17.6, downbeat 18.15, then a phrase every 3s: verse 20.6,
+schedule 26.6, farewell 35.6, QR 38.6, quiet from ~43s). Re-measure if `MUSIC_FROM` or the track
+changes. The first frame is already composed — the sealed envelope with the names, no date —
+because it is what a chat shows before the video plays, and it is saved as the cover. No petals,
+sparks or bursts were added: the restraint pass applies here too, and the motion is the camera's
+and the light's. All Sindhi is taken from `i18n.js`, because the Lateef subsets only hold glyphs
+the site uses. The video shows the date: it is the invitation itself, like the printed card.
 
 ## Two invitations: the groom's side and `/bridal/` (Nov 2026)
 
