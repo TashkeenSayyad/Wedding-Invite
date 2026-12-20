@@ -782,6 +782,21 @@ sparks or bursts were added: the restraint pass applies here too, and the motion
 and the light's. All Sindhi is taken from `i18n.js`, because the Lateef subsets only hold glyphs
 the site uses. The video shows the date: it is the invitation itself, like the printed card.
 
+### The still images, for sending as pictures
+
+`npm run video -- --images` (and `-- --images --bridal`) writes two JPEGs per side into `out/`,
+built from the same scene at twice its size (2160×3840): **`baarat-rukhsati-card[-bridal].jpg`**,
+the whole invitation on the one card — bismillah, hosts with the family name, "Baarat &
+Rukhsati", the couple with their parents, the date with 7 PM and the venue — and
+**`baarat-rukhsati-evening[-bridal].jpg`**, the night with all five lanterns lit, "Kindly be
+seated by 7:00 PM", the venue in both languages, the QR to that side's page and its URL. They are
+`?still=card` and `?still=evening` on `scene.html` (`window.still(kind)`), each set up on a settled
+frame of the film (9.4s and 44s) and then rearranged, so they share every texture and the lit foil.
+The user asked for them as pictures "to send with the information", so like the video they carry
+the date. One trap: `show(el, true)` sets `visibility:visible` inline, and a child set visible keeps
+showing through a hidden parent — the card still's page has to be put away again for the evening,
+or it comes through at the fly-through's 6.5× scale.
+
 ## Two invitations: the groom's side and `/bridal/` (Nov 2026)
 
 The user asked for a version at `/bridal` that says "Anusha & Tashkeen" with the bride's parents
